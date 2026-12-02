@@ -32,7 +32,7 @@ export default function Projects() {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <span className="text-teal-400 text-sm font-semibold tracking-widest uppercase">What I've Built</span>
+          <span className="text-teal-400 text-sm font-semibold tracking-widest uppercase">What I&apos;ve Built</span>
           <h2 className="text-4xl sm:text-5xl font-black mt-3 mb-4 text-white">
             Featured <span className="text-gradient">Projects</span>
           </h2>
