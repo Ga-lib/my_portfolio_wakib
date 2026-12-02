@@ -1,5 +1,32 @@
 # Wakib Jahan Galib — Portfolio
 
-Personal portfolio website built with **Next.js 14**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+**Live:** https://my-portfolio-wakib.vercel.app
 
+Personal portfolio for a machine learning and full-stack engineer. It presents projects (filterable by ML/AI, Web and Data), skills, experience, certifications and a downloadable CV.
 
+## Tech stack
+
+- **Next.js 14** (App Router) with **TypeScript**
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+- Deployed on **Vercel**
+
+## How it is organised
+
+All content lives in one typed data file, [`data/portfolio.ts`](data/portfolio.ts): projects, skills, experience, certifications and personal info. Adding a project means adding one object there; the components in [`components/`](components) render it.
+
+```
+app/          layout and page (App Router)
+components/   Hero, About, Projects, Skills, Experience, Certifications, Contact
+data/         portfolio.ts, the single source of content
+public/       CV, photo, project images
+```
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
