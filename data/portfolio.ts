@@ -131,16 +131,16 @@ export const projects: Project[] = [
   {
     id: "stock-forecaster",
     title: "Tesla Stock Price Forecaster",
-    description: "LSTM vs ARIMA benchmark — 66% RMSE reduction on 2,410 trading days of OHLCV data.",
+    description: "ARIMA vs LSTM benchmark on 2,410 trading days: the classical ARIMA baseline beat the LSTM (RMSE 7.14 vs 10.28).",
     longDescription:
-      "Full time-series pipeline: ADF stationarity testing, first-order differencing, ACF/PACF profiling, MinMax scaling. LSTM: RMSE 10.27 / MAPE 3.65% vs ARIMA RMSE 30.65 — 66% error reduction. Model serialised with joblib and structured metric logging.",
+      "Full time-series pipeline: ADF stationarity testing, first-order differencing, ACF/PACF profiling, MinMax scaling. Rolling one-step forecasts: ARIMA RMSE 7.14 / MAPE 2.16% vs LSTM RMSE 10.28 / MAPE 3.65%, so the statistical baseline won on this near-random-walk series. Model serialised with joblib and structured metric logging.",
     category: "Data",
     tags: ["Python", "LSTM", "ARIMA", "Time-Series", "Pandas", "Statsmodels"],
     githubUrl: "https://github.com/Ga-lib/tesla-stock-price-forecasting",
     imageUrl: "",
     featured: false,
     year: 2023,
-    metrics: "RMSE 10.27 · MAPE 3.65%",
+    metrics: "ARIMA RMSE 7.14 · MAPE 2.16%",
   },
   {
     id: "seismic-tcn",
