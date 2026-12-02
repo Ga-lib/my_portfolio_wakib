@@ -6,8 +6,8 @@ Personal portfolio for a machine learning and full-stack engineer. It presents p
 
 ## Tech stack
 
-- **Next.js 14** (App Router) with **TypeScript**
-- **Tailwind CSS** for styling
+- **Next.js 16** (App Router) with **React 19** with **TypeScript**
+- **Tailwind CSS 4** for styling
 - **Framer Motion** for animations
 - Deployed on **Vercel**
 
