@@ -45,6 +45,48 @@ export interface Certification {
 // ─────────────────────────────────────────────────────────────
 export const projects: Project[] = [
   {
+    id: "bd-labour-law-rag",
+    title: "Labour Law RAG with Hybrid Search",
+    description: "Cited answers from the 144-page Bangladesh Labour Act: hybrid BM25 + dense retrieval, reranking, and citations checked in code.",
+    longDescription:
+      "Structure-aware parser and chunker for the Act (355 sections, 21 chapters, 5 schedules), hybrid retrieval with BM25 written from scratch plus bge-small embeddings in Qdrant, fused with Reciprocal Rank Fusion and reranked by a cross-encoder. Answers from Groq cite the exact section and page; invented citations are removed in code, and out-of-scope questions get an exact refusal. Evaluated on 46 labelled questions in CI: 0.91 answer correctness, 0.95 faithfulness, and chunking by legal structure raised retrieval MRR from 0.75 to 0.87.",
+    category: "ML / AI",
+    tags: ["RAG", "Hybrid Search", "Qdrant", "Python", "FastAPI", "LLM Evaluation"],
+    githubUrl: "https://github.com/Ga-lib/bd-labour-law-rag",
+    imageUrl: "",
+    featured: true,
+    year: 2026,
+    metrics: "0.91 Correctness · 0.95 Faithfulness",
+  },
+  {
+    id: "labour-compliance-auditor",
+    title: "Multi-Agent HR Compliance Auditor",
+    description: "Long-horizon agent that audits HR policies against the Labour Act with a planner, parallel sub-agents, guardrails and tracing.",
+    longDescription:
+      "Hand-written agent loop: a planner splits the policy into clauses and parallel sub-agents research each one, using the RAG system above as their search tool, under a shared token budget and rate limiter. Guardrails redact personal data and flag prompt injection; a sub-agent may only cite sections it actually retrieved. SQLite checkpoints let a crashed run resume, and every audit produces an OpenTelemetry trace. On 27 labelled clauses: 27/27 correct verdicts, 14/14 violations found with no false alarms, and zero personal data sent to the LLM.",
+    category: "ML / AI",
+    tags: ["LLM Agents", "Guardrails", "OpenTelemetry", "Python", "Pydantic", "SQLite"],
+    githubUrl: "https://github.com/Ga-lib/labour-compliance-auditor",
+    imageUrl: "",
+    featured: true,
+    year: 2026,
+    metrics: "27/27 Verdicts · 0 False Alarms",
+  },
+  {
+    id: "open-llm-serving",
+    title: "Self-Hosted LLM Serving & Benchmarks",
+    description: "Serving an open-weight LLM with vLLM and load-testing it for time to first token, inter-token latency, throughput and goodput.",
+    longDescription:
+      "Load-testing harness for any OpenAI-compatible server that timestamps every streamed token and reports p50/p99 latency, throughput and goodput, while sampling vLLM's Prometheus metrics. Benchmarked vLLM in CI: from 1 to 8 users throughput rose 2.9× but only 13% of requests met the latency target, revealing a capacity of about 4 users. Prefix caching on an agent-style prompt made time to first token 2.7× faster and cut p99 inter-token latency from 2.1 s to 0.16 s. Ships a Docker Compose stack with Prometheus and a Grafana dashboard generated from code.",
+    category: "ML / AI",
+    tags: ["vLLM", "LLM Serving", "Prometheus", "Grafana", "Docker", "Benchmarking"],
+    githubUrl: "https://github.com/Ga-lib/open-llm-serving",
+    imageUrl: "",
+    featured: true,
+    year: 2026,
+    metrics: "Prefix cache: 2.7× faster TTFT",
+  },
+  {
     id: "hate-speech",
     title: "Bengali Hate Speech Detection",
     description: "Undergraduate thesis — XLM-RoBERTa fine-tuned on 30,000 Bengali samples for binary hate speech classification.",
@@ -193,6 +235,10 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "ML / AI",
     skills: ["PyTorch", "TensorFlow", "HuggingFace Transformers", "XGBoost", "Scikit-learn", "Deep Learning", "NLP", "Computer Vision", "Time-Series", "CNN", "LSTM", "Transformer", "ViT", "TCN"],
+  },
+  {
+    category: "LLM Systems",
+    skills: ["RAG", "Hybrid Search (BM25 + Dense)", "Reranking", "Qdrant", "LLM Agents", "Tool Calling", "Guardrails", "LLM Evaluation", "vLLM", "OpenTelemetry", "Prometheus", "Grafana", "Docker"],
   },
   {
     category: "Languages",
