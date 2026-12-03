@@ -49,7 +49,7 @@ export const projects: Project[] = [
     title: "Labour Law RAG with Hybrid Search",
     description: "Cited answers from the 144-page Bangladesh Labour Act: hybrid BM25 + dense retrieval, reranking, and citations checked in code.",
     longDescription:
-      "Structure-aware parser and chunker for the Act (355 sections, 21 chapters, 5 schedules), hybrid retrieval with BM25 written from scratch plus bge-small embeddings in Qdrant, fused with Reciprocal Rank Fusion and reranked by a cross-encoder. Answers from Groq cite the exact section and page; invented citations are removed in code, and out-of-scope questions get an exact refusal. Evaluated on 46 labelled questions in CI: 0.91 answer correctness, 0.95 faithfulness, and chunking by legal structure raised retrieval MRR from 0.75 to 0.87.",
+      "Structure-aware parser and chunker for the Act (355 sections, 21 chapters, 5 schedules), hybrid retrieval with BM25 written from scratch plus bge-small embeddings in Qdrant, fused with Reciprocal Rank Fusion and reranked by a cross-encoder. Answers from Groq cite the exact section and page; invented citations are removed in code, and out-of-scope questions get an exact refusal. Evaluated on 46 labelled questions in CI: 0.91 answer correctness, 0.95 faithfulness, and chunking by legal structure raised retrieval MRR from 0.75 to 0.90.",
     category: "ML / AI",
     tags: ["RAG", "Hybrid Search", "Qdrant", "Python", "FastAPI", "LLM Evaluation"],
     githubUrl: "https://github.com/Ga-lib/bd-labour-law-rag",
