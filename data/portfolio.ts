@@ -53,6 +53,7 @@ export const projects: Project[] = [
     category: "ML / AI",
     tags: ["RAG", "Hybrid Search", "Qdrant", "Python", "FastAPI", "LLM Evaluation"],
     githubUrl: "https://github.com/Ga-lib/bd-labour-law-rag",
+    liveUrl: "https://bd-labour-law-rag.onrender.com",
     imageUrl: "",
     featured: true,
     year: 2026,
