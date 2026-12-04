@@ -78,7 +78,7 @@ export const projects: Project[] = [
     title: "Self-Hosted LLM Serving & Benchmarks",
     description: "Serving an open-weight LLM with vLLM and load-testing it for time to first token, inter-token latency, throughput and goodput.",
     longDescription:
-      "Load-testing harness for any OpenAI-compatible server that timestamps every streamed token and reports p50/p99 latency, throughput and goodput, while sampling vLLM's Prometheus metrics. Benchmarked vLLM in CI: from 1 to 8 users throughput rose 2.9× but only 13% of requests met the latency target, revealing a capacity of about 4 users. Prefix caching on an agent-style prompt made time to first token 2.7× faster and cut p99 inter-token latency from 2.1 s to 0.16 s. Ships a Docker Compose stack with Prometheus and a Grafana dashboard generated from code.",
+      "Load-testing harness for any OpenAI-compatible server that timestamps every streamed token and reports p50/p99 latency, throughput and goodput, while sampling vLLM's Prometheus metrics. Benchmarked vLLM in CI: from 1 to 8 users throughput rose 2.9× but only 13% of requests met the latency target, revealing a capacity of about 4 users. Prefix caching on an agent-style prompt made time to first token 2.7× faster and cut p99 inter-token latency from 2.1 s to 0.16 s. On Kaggle's 2x T4 GPUs with Qwen3-4B, 4-bit AWQ made single-user decoding 2.2x faster and tensor parallelism across both GPUs gave 1.9x the peak throughput. Ships a Docker Compose stack with Prometheus and a Grafana dashboard generated from code.",
     category: "ML / AI",
     tags: ["vLLM", "LLM Serving", "Prometheus", "Grafana", "Docker", "Benchmarking"],
     githubUrl: "https://github.com/Ga-lib/open-llm-serving",
