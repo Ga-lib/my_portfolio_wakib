@@ -34,6 +34,29 @@ export interface Experience {
   bullets: string[];
 }
 
+export interface AchievementImage {
+  src: string;               // put image in /public/achievements/
+  alt: string;
+  caption: string;
+}
+
+export interface Achievement {
+  id: string;
+  title: string;             // the result, e.g. "2nd Runner-up"
+  award: string;             // the award as printed on the certificate
+  event: string;
+  date: string;
+  location: string;
+  organisers: string;
+  team: string;
+  project: string;
+  summary: string;
+  role: string;
+  highlights: string[];
+  links: { label: string; url: string }[];
+  images: AchievementImage[];  // the first image is the main photo
+}
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -87,6 +110,21 @@ export const projects: Project[] = [
     featured: true,
     year: 2026,
     metrics: "Prefix cache: 2.7× faster TTFT",
+  },
+  {
+    id: "wakatta",
+    title: "Wakatta?: Shop-Floor Messenger (Hackathon, 2nd Runner-up)",
+    description: "Hackathon app that translates a foreman's Japanese instructions for foreign factory workers and checks that each worker truly understood.",
+    longDescription:
+      "Built by team TechTsunagu in three days for the Nagasaki × Bangladesh Hackathon 2026, where it won Third Prize (2nd runner-up). The foreman speaks Japanese; each worker reads the message in their own language and answers up to three private Check Questions, so the foreman sees who really understood. A missed word opens a simpler re-explanation for that worker only, and a shop glossary keeps key factory terms from being paraphrased away. My part was the AI: Groq Whisper speech-to-text, Gemini prompts for translation, Check Questions and task extraction, deterministic fallbacks when a model is busy, and the evaluation (30 of 30 cases passed for machine notes, notices and worker questions). Android app in Kotlin, web app in React, FastAPI backend on Azure.",
+    category: "ML / AI",
+    tags: ["LLM Prompting", "Speech-to-Text", "Gemini", "Groq Whisper", "FastAPI", "Kotlin", "React", "AI Evaluation"],
+    githubUrl: "https://github.com/minuwu/TechTsunagu",
+    liveUrl: "https://wakatta.web.app",
+    imageUrl: "/projects/wakatta.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "2nd Runner-up · 30/30 AI eval cases",
   },
   {
     id: "fleetpulse",
@@ -288,6 +326,41 @@ export const projects: Project[] = [
     featured: false,
     year: 2023,
     metrics: "Multi-Cloud · Async Python",
+  },
+];
+
+// ─────────────────────────────────────────────────────────────
+//  ACHIEVEMENTS
+// ─────────────────────────────────────────────────────────────
+export const achievements: Achievement[] = [
+  {
+    id: "nagasaki-bangladesh-hackathon-2026",
+    title: "2nd Runner-up",
+    award: "Third Prize",
+    event: "Nagasaki × Bangladesh Hackathon 2026",
+    date: "26 November 2026",
+    location: "BJIT Head Office, Dhaka",
+    organisers: "Organised by BJIT with Nagasaki Prefecture · Sponsored by SocioFuture and DAISHIN",
+    team: "Team TechTsunagu (5 members)",
+    project: "Wakatta?",
+    summary:
+      "A shop-floor messenger for Japanese factories and their foreign workers. The foreman speaks Japanese, each worker reads it in their own language and answers a few private Check Questions, and the foreman sees who truly understood before work starts. Theme: TSUNAGU, update the way we connect.",
+    role: "AI, prompts and evaluation",
+    highlights: [
+      "Speech-to-text with Groq Whisper; translation, Check Questions and task extraction with Gemini",
+      "Deterministic fallbacks for every AI step, so the app keeps working when a model is busy",
+      "AI evaluation: 30 of 30 cases passed for machine notes, notices and worker questions",
+      "Android app, web app and FastAPI backend built by five people in three days",
+    ],
+    links: [
+      { label: "Project on GitHub", url: "https://github.com/minuwu/TechTsunagu" },
+      { label: "Web app", url: "https://wakatta.web.app" },
+    ],
+    images: [
+      { src: "/achievements/hackathon-team.jpg", alt: "Team TechTsunagu holding the 2nd runner-up board at the B-JET Center", caption: "Team TechTsunagu with the 2nd runner-up board" },
+      { src: "/achievements/hackathon-certificate.jpg", alt: "Certificate of Award, Third Prize, Tech TSUNAGU, Nagasaki × Bangladesh Hackathon 2026", caption: "Certificate of Award: Third Prize" },
+      { src: "/achievements/hackathon-banner.jpg", alt: "Nagasaki-Bangladesh Hackathon 2026 banner at BJIT Head Office, 26 November 2026", caption: "Event banner, BJIT Head Office" },
+    ],
   },
 ];
 
