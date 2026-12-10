@@ -7,10 +7,11 @@ import { ExternalLink, X, Tag, Calendar, TrendingUp } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { projects, type Category } from "@/data/portfolio";
 
-const categories: Category[] = ["All", "ML / AI", "Web", "Data"];
+const categories: Category[] = ["All", "ML / AI", "Java", "Web", "Data"];
 
 const categoryStyle: Record<Exclude<Category, "All">, string> = {
   "ML / AI": "bg-teal-500/10 text-teal-400 border-teal-500/30",
+  "Java":    "bg-violet-500/10 text-violet-300 border-violet-500/30",
   "Web":     "bg-blue-500/10 text-blue-400 border-blue-500/30",
   "Data":    "bg-orange-500/10 text-orange-400 border-orange-500/30",
 };
@@ -38,7 +39,7 @@ export default function Projects() {
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-teal-500 to-cyan-400 mx-auto rounded-full mb-6" />
           <p className="text-gray-400 max-w-xl mx-auto text-sm">
-            Click any project to see full details. All projects link to their GitHub repositories.
+            Click any project to see full details. All projects link to their GitHub repositories; several have live demos.
           </p>
         </motion.div>
 
@@ -84,7 +85,7 @@ export default function Projects() {
                 {/* Image or placeholder */}
                 <div className="relative h-40 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
                   {proj.imageUrl ? (
-                    <Image src={proj.imageUrl} alt={proj.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <Image src={proj.imageUrl} alt={proj.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" className="object-cover group-hover:scale-105 transition-transform duration-300" />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-5xl font-black text-gradient opacity-30 select-none">
@@ -94,8 +95,8 @@ export default function Projects() {
                     </div>
                   )}
                   {/* Category badge */}
-                  <div className="absolute top-3 left-3">
-                    <span className={`px-2.5 py-1 text-xs font-semibold rounded-lg border ${categoryStyle[proj.category]}`}>
+                  <div className="absolute top-3 left-3 rounded-lg bg-gray-950/80 backdrop-blur-sm">
+                    <span className={`block px-2.5 py-1 text-xs font-semibold rounded-lg border ${categoryStyle[proj.category]}`}>
                       {proj.category}
                     </span>
                   </div>
@@ -158,7 +159,7 @@ export default function Projects() {
                         onClick={(e) => e.stopPropagation()}
                         className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-teal-400 transition-colors"
                       >
-                        <ExternalLink size={13} /> Live Demo
+                        <ExternalLink size={13} /> {proj.liveLabel ?? "Live Demo"}
                       </a>
                     )}
                     <span className="ml-auto text-xs text-gray-600">{proj.year}</span>
@@ -191,7 +192,7 @@ export default function Projects() {
               {/* Modal header image */}
               <div className="relative h-48 bg-gradient-to-br from-gray-800 to-gray-900 rounded-t-3xl overflow-hidden">
                 {selected.imageUrl ? (
-                  <Image src={selected.imageUrl} alt={selected.title} fill className="object-cover" />
+                  <Image src={selected.imageUrl} alt={selected.title} fill sizes="(max-width: 672px) 100vw, 672px" className="object-cover" />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-7xl font-black text-gradient opacity-20">{selected.title.charAt(0)}</span>
@@ -204,8 +205,8 @@ export default function Projects() {
                 >
                   <X size={16} />
                 </button>
-                <div className="absolute bottom-4 left-4">
-                  <span className={`px-2.5 py-1 text-xs font-semibold rounded-lg border ${categoryStyle[selected.category]}`}>
+                <div className="absolute bottom-4 left-4 rounded-lg bg-gray-950/80 backdrop-blur-sm">
+                  <span className={`block px-2.5 py-1 text-xs font-semibold rounded-lg border ${categoryStyle[selected.category]}`}>
                     {selected.category}
                   </span>
                 </div>
@@ -260,7 +261,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-2 py-3 bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-xl transition-colors"
                     >
-                      <ExternalLink size={16} /> Live Demo
+                      <ExternalLink size={16} /> {selected.liveLabel ?? "Live Demo"}
                     </a>
                   )}
                 </div>

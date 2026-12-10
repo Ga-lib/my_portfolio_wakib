@@ -2,7 +2,7 @@
 
 **Live:** https://my-portfolio-wakib.vercel.app
 
-Personal portfolio for a machine learning and full-stack engineer. It presents projects (filterable by ML/AI, Web and Data), skills, experience, certifications and a downloadable CV.
+Personal portfolio for a machine learning and full-stack engineer. It presents projects (filterable by ML/AI, Java, Web and Data), skills, experience, certifications and a downloadable CV.
 
 ## Tech stack
 

@@ -3,7 +3,7 @@
 //  Add projects, skills, certs, experience here.
 // ============================================================
 
-export type Category = "All" | "ML / AI" | "Web" | "Data";
+export type Category = "All" | "ML / AI" | "Java" | "Web" | "Data";
 
 export interface Project {
   id: string;
@@ -14,6 +14,7 @@ export interface Project {
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;          // deploy / demo link — add when you have one
+  liveLabel?: string;        // button text for liveUrl (default "Live Demo"), e.g. "Download"
   imageUrl?: string;         // put image in /public/projects/filename.jpg
   featured: boolean;
   year: number;
@@ -86,6 +87,67 @@ export const projects: Project[] = [
     featured: true,
     year: 2026,
     metrics: "Prefix cache: 2.7× faster TTFT",
+  },
+  {
+    id: "fleetpulse",
+    title: "FleetPulse: Device Health & Incident Platform",
+    description: "Multi-tenant SaaS where companies monitor their field devices. Missed heartbeats and fault codes open incidents that escalate on a timer.",
+    longDescription:
+      "Companies register devices such as vending machines, ticket kiosks and cash recyclers; each device sends heartbeats with its own one-time token. A watchdog marks silent devices offline, fault codes open incidents with a severity from a fault catalogue, and unacknowledged incidents escalate from the on-call engineer to the supervisor and the operations manager (P1 in 2 minutes, P2 in 5). A device that recovers closes its own incident, and every step is kept on a timeline. Each company sees only its own fleet: another tenant's data answers 404. Bcrypt operator logins, RFC 9457 errors, Flyway, Prometheus metrics and a live operations console. Tests move a fake clock, so outages and escalations are tested exactly.",
+    category: "Java",
+    tags: ["Java 17", "Quarkus", "Multi-tenant SaaS", "PostgreSQL", "Hibernate", "Flyway", "Docker", "JUnit 5"],
+    githubUrl: "https://github.com/Ga-lib/fleetpulse",
+    liveUrl: "https://fleetpulse-vqne.onrender.com",
+    imageUrl: "/projects/fleetpulse.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "17 tests · L1 → L3 escalation · Tenant isolation",
+  },
+  {
+    id: "risklens",
+    title: "RiskLens: Real-Time Payment Risk Scoring",
+    description: "Scores each payment in about a millisecond with business rules plus a machine-learning model, and explains every decision.",
+    longDescription:
+      "Each payment or transfer gets APPROVE, REVIEW or BLOCK, a 0–100 score and plain-language reasons: rules catch known patterns (velocity bursts, a large transfer by an elderly customer to a new payee, a new device abroad) and a logistic-regression model trained in Python and run in pure Java weighs nine behaviour signals. Held payments go to an analyst review queue with optimistic locking, and every decision is written to an append-only audit log. Idempotency keys make retries safe. Model on synthetic data: ROC AUC 0.90; at the default thresholds about 81% of fraud is held while about 6% of normal traffic needs review.",
+    category: "Java",
+    tags: ["Java 17", "Quarkus", "Machine Learning", "PostgreSQL", "REST API", "Idempotency", "Docker", "JUnit 5"],
+    githubUrl: "https://github.com/Ga-lib/risklens",
+    liveUrl: "https://risklens-67cu.onrender.com",
+    imageUrl: "/projects/risklens.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "ROC AUC 0.90 · 21 tests · Explainable scores",
+  },
+  {
+    id: "enrollhub",
+    title: "EnrollHub: Course Enrollment Platform",
+    description: "Spring Boot REST API with a web app for course enrollment: seat limits, waitlists, prerequisites, timetable clashes and transcripts.",
+    longDescription:
+      "Students browse the catalogue and enroll; the API enforces seat limits, credit limits, prerequisites and timetable clashes, and moves waitlisted students in automatically when a seat frees up. Instructors grade their students and students get a GPA transcript. JWT authentication with Student, Instructor and Admin roles, RFC 9457 errors, Flyway migrations and OpenAPI docs. Built for a freelance client and rebuilt as a portfolio project.",
+    category: "Java",
+    tags: ["Java 17", "Spring Boot 3", "Spring Security", "JWT", "JPA", "PostgreSQL", "Flyway", "OpenAPI"],
+    githubUrl: "https://github.com/Ga-lib/enrollhub",
+    liveUrl: "https://enrollhub.onrender.com",
+    imageUrl: "/projects/enrollhub.jpg",
+    featured: false,
+    year: 2026,
+    metrics: "23 tests · JWT roles · Live web app",
+  },
+  {
+    id: "arenadesk",
+    title: "ArenaDesk: Sports Venue Booking Desktop App",
+    description: "Java Swing desktop app for multi-sport venues: bookings, schedules, customers, staff and revenue reports, with light and dark themes.",
+    longDescription:
+      "Booking and management system for football turfs, courts, pools and studios: a day schedule, clash-free bookings with peak and membership pricing, customers, staff roles, and reports exported to CSV or PDF. The flat light/dark UI is hand-built in Swing with no UI libraries. Salted PBKDF2 password hashes and account lockout. Data is kept in memory for the demo or in MySQL / MariaDB over JDBC. Built for a freelance client and rebuilt as a portfolio project.",
+    category: "Java",
+    tags: ["Java 17", "Swing", "JDBC", "MySQL", "PBKDF2", "JUnit 5"],
+    githubUrl: "https://github.com/Ga-lib/arenadesk",
+    liveUrl: "https://github.com/Ga-lib/arenadesk/releases/latest",
+    liveLabel: "Download",
+    imageUrl: "/projects/arenadesk.jpg",
+    featured: false,
+    year: 2026,
+    metrics: "31 tests · Custom Swing UI",
   },
   {
     id: "hate-speech",
@@ -244,6 +306,10 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Languages",
     skills: ["Python", "JavaScript", "TypeScript", "SQL", "Dart", "Java"],
+  },
+  {
+    category: "Java & Backend",
+    skills: ["Java 17", "Spring Boot", "Quarkus", "Spring Security (JWT)", "Hibernate / JPA", "Flyway", "PostgreSQL", "MySQL", "JUnit 5", "Swing"],
   },
   {
     category: "Web & Mobile",
