@@ -52,12 +52,21 @@ export default function Achievements() {
                   className="group relative lg:col-span-3 aspect-[4/3] lg:aspect-auto lg:min-h-[460px] bg-gray-900 text-left"
                   aria-label={`Enlarge photo: ${main.caption}`}
                 >
+                  {/* Blurred copy fills the frame; the real photo is shown whole on top */}
+                  <Image
+                    src={main.src}
+                    alt=""
+                    aria-hidden
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover scale-110 blur-2xl opacity-60"
+                  />
                   <Image
                     src={main.src}
                     alt={main.alt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover"
+                    className="object-contain"
                     priority={false}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent" />
