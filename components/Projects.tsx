@@ -7,21 +7,28 @@ import { ExternalLink, X, Tag, Calendar, TrendingUp } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { projects, type Category } from "@/data/portfolio";
 
-const categories: Category[] = ["All", "ML / AI", "Java", "Web", "Data"];
+const categories: Category[] = ["All", "ML / AI", "Java", "Web", "Data", "Mobile", "Systems"];
 
 const categoryStyle: Record<Exclude<Category, "All">, string> = {
   "ML / AI": "bg-teal-500/10 text-teal-400 border-teal-500/30",
   "Java":    "bg-violet-500/10 text-violet-300 border-violet-500/30",
   "Web":     "bg-blue-500/10 text-blue-400 border-blue-500/30",
   "Data":    "bg-orange-500/10 text-orange-400 border-orange-500/30",
+  "Mobile":  "bg-pink-500/10 text-pink-300 border-pink-500/30",
+  "Systems": "bg-amber-500/10 text-amber-300 border-amber-500/30",
 };
+
+const INITIAL_COUNT = 9;
 
 export default function Projects() {
   const [active,   setActive]   = useState<Category>("All");
   const [selected, setSelected] = useState<typeof projects[0] | null>(null);
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
 
+  const [showAll,  setShowAll]  = useState(false);
+
   const filtered = active === "All" ? projects : projects.filter((p) => p.category === active);
+  const visible  = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
 
   return (
     <section id="projects" className="section-padding bg-gray-950">
@@ -53,7 +60,7 @@ export default function Projects() {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActive(cat)}
+              onClick={() => { setActive(cat); setShowAll(false); }}
               className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 border ${
                 active === cat
                   ? "bg-teal-600 text-white border-teal-500 shadow-lg shadow-teal-900/30"
@@ -71,14 +78,14 @@ export default function Projects() {
         {/* Project grid */}
         <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {filtered.map((proj, i) => (
+            {visible.map((proj, i) => (
               <motion.div
                 key={proj.id}
                 layout
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3, delay: i * 0.05 }}
+                transition={{ duration: 0.3, delay: (i % INITIAL_COUNT) * 0.05 }}
                 onClick={() => setSelected(proj)}
                 className="glass rounded-2xl overflow-hidden cursor-pointer card-hover group"
               >
@@ -169,6 +176,20 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {filtered.length > INITIAL_COUNT && (
+          <div className="flex justify-center mt-10">
+            <button
+              onClick={() => {
+                if (showAll) document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+                setShowAll(!showAll);
+              }}
+              className="px-6 py-3 rounded-xl text-sm font-semibold border bg-white/5 text-gray-200 border-white/10 hover:border-teal-500/40 hover:text-teal-300 transition-colors"
+            >
+              {showAll ? "Show fewer projects" : `Show all ${filtered.length} projects`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Modal */}
