@@ -628,7 +628,7 @@ export const activities: Activity[] = [
     org: "Ethics & Diversity Club, North South University",
     year: "",
     description: "Led community engagement and inclusivity initiatives across campus.",
-    logo: "/experience/nsu-logo.png",
+    logo: "/experience/nsu-ethics-diversity-club-logo.png",
   },
   {
     title: "SRBD Code Contest 2025",
