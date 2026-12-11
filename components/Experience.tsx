@@ -8,9 +8,9 @@ import { experiences, education } from "@/data/portfolio";
 function Logo({ src, alt }: { src: string; alt: string }) {
   const svg = src.endsWith(".svg");
   return (
-    <div className={`relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-lg shadow-black/30 ${svg ? "" : "bg-white p-1.5 border border-white/10"}`}>
+    <div className={`relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 shadow-lg shadow-black/30 ${svg ? "" : "bg-white p-1 border border-white/10"}`}>
       <div className="relative w-full h-full">
-        <Image src={src} alt={alt} fill sizes="48px" className="object-contain" />
+        <Image src={src} alt={alt} fill sizes="56px" className="object-contain" />
       </div>
     </div>
   );

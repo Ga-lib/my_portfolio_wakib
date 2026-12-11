@@ -649,6 +649,7 @@ export const skillGroups: SkillGroup[] = [
 export const experiences: Experience[] = [
   {
     role: "Trainee (16th Batch)",
+    logo: "/experience/bjet-logo.png",
     company: "B-JET: Bangladesh–Japan ICT Engineers' Training Program",
     type: "B-JET Centre, North South University · Full-time training for Japan's IT industry",
     period: "Oct 2026 – Mar 2027 (in progress)",
@@ -681,6 +682,7 @@ export const education: Education = {
   school: "North South University",
   details: "CGPA: 3.23 / 4.00 · Thesis: Bengali NLP / XLM-RoBERTa",
   date: "Jan 2026",
+  logo: "/experience/nsu-logo.png",
 };
 
 // ─────────────────────────────────────────────────────────────
