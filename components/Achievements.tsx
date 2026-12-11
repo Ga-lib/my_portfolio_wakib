@@ -3,8 +3,15 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
-import { Trophy, Calendar, MapPin, Users, CheckCircle2, ExternalLink, X, Maximize2 } from "lucide-react";
-import { achievements, type AchievementImage } from "@/data/portfolio";
+import { Trophy, Calendar, MapPin, Users, CheckCircle2, ExternalLink, X, Maximize2, Code2, Lightbulb, HeartHandshake } from "lucide-react";
+import { achievements, activities, type AchievementImage, type Activity } from "@/data/portfolio";
+
+const activityIcons: Record<NonNullable<Activity["icon"]>, typeof Code2> = {
+  code: Code2,
+  idea: Lightbulb,
+  users: Users,
+  heart: HeartHandshake,
+};
 
 export default function Achievements() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
@@ -137,6 +144,47 @@ export default function Achievements() {
             );
           })}
         </div>
+
+        {activities.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-12"
+          >
+            <h3 className="text-center text-sm font-semibold tracking-widest uppercase text-gray-400 mb-6">
+              Activities &amp; Competitions
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {activities.map((act) => {
+                const Icon = activityIcons[act.icon ?? "users"];
+                return (
+                  <div key={act.title + act.org} className="glass rounded-2xl p-5 flex gap-4 card-hover">
+                    {act.logo ? (
+                      <div className="relative w-14 h-14 rounded-xl bg-white p-1 flex-shrink-0 border border-white/10 overflow-hidden">
+                        <div className="relative w-full h-full">
+                          <Image src={act.logo} alt={`${act.org} logo`} fill sizes="56px" className="object-contain" />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-teal-600 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-teal-900/30">
+                        <Icon size={24} className="text-white" />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-x-2">
+                        <h4 className="text-white font-bold leading-snug">{act.title}</h4>
+                        {act.year && <span className="text-xs text-gray-500">{act.year}</span>}
+                      </div>
+                      <p className="text-teal-400 text-sm font-semibold">{act.org}</p>
+                      <p className="text-sm text-gray-400 leading-relaxed mt-1.5">{act.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
       </div>
 
       {/* Enlarged picture */}

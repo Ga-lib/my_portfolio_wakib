@@ -66,6 +66,15 @@ export interface Achievement {
   images: AchievementImage[];  // the first image is the main photo
 }
 
+export interface Activity {
+  title: string;
+  org: string;
+  year: string;              // leave "" if not shown
+  description: string;
+  logo?: string;             // square image in /public/experience/
+  icon?: "code" | "idea" | "users" | "heart";  // shown when there is no logo
+}
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -602,6 +611,38 @@ export const achievements: Achievement[] = [
       { src: "/achievements/hackathon-certificate.jpg", alt: "Certificate of Award, Third Prize, Tech TSUNAGU, Nagasaki × Bangladesh Hackathon 2026", caption: "Certificate of Award: Third Prize" },
       { src: "/achievements/hackathon-banner.jpg", alt: "Nagasaki-Bangladesh Hackathon 2026 banner at BJIT Head Office, 26 November 2026", caption: "Event banner, BJIT Head Office" },
     ],
+  },
+];
+
+// Smaller activities and competitions, shown under the main achievements
+export const activities: Activity[] = [
+  {
+    title: "Executive Member",
+    org: "IEEE NSU Student Branch",
+    year: "",
+    description: "Organised technical workshops and industry seminars for 80+ computer science students.",
+    logo: "/experience/ieee-nsu-sb-logo.png",
+  },
+  {
+    title: "Senior Member",
+    org: "Ethics & Diversity Club, North South University",
+    year: "",
+    description: "Led community engagement and inclusivity initiatives across campus.",
+    logo: "/experience/nsu-logo.png",
+  },
+  {
+    title: "SRBD Code Contest 2025",
+    org: "Samsung R&D Institute Bangladesh",
+    year: "",
+    description: "Competed in Samsung R&D Institute Bangladesh's national programming contest for university students.",
+    icon: "code",
+  },
+  {
+    title: "Masters of Ideation 2025",
+    org: "NSU Young Entrepreneurs Society (NSU YES!)",
+    year: "",
+    description: "Took part in a national business case-solving competition, building strategies for real-world business challenges.",
+    icon: "idea",
   },
 ];
 
