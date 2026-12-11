@@ -195,14 +195,14 @@ export const projects: Project[] = [
     title: "Self-Hosted LLM Serving & Benchmarks",
     description: "Serving an open-weight LLM with vLLM and load-testing it for time to first token, inter-token latency, throughput and goodput.",
     longDescription:
-      "Load-testing harness for any OpenAI-compatible server that timestamps every streamed token and reports p50/p99 latency, throughput and goodput, while sampling vLLM's Prometheus metrics. Benchmarked vLLM in CI: from 1 to 8 users throughput rose 2.9× but only 13% of requests met the latency target, revealing a capacity of about 4 users. Prefix caching on an agent-style prompt made time to first token 2.7× faster and cut p99 inter-token latency from 2.1 s to 0.16 s. On Kaggle's 2x T4 GPUs with Qwen3-4B, 4-bit AWQ made single-user decoding 2.2x faster and tensor parallelism across both GPUs gave 1.9x the peak throughput. Ships a Docker Compose stack with Prometheus and a Grafana dashboard generated from code.",
+      "Load-testing harness for any OpenAI-compatible server that timestamps every streamed token and reports p50/p99 latency, throughput and goodput, while sampling vLLM's Prometheus metrics. Benchmarked vLLM (Qwen3-0.6B on a 4-vCPU CPU runner in CI): from 1 to 8 users throughput rose 2.9× but only 13% of requests met the latency target, revealing a capacity of about 4 users. Prefix caching on an agent-style prompt made time to first token 2.7× faster and cut p99 inter-token latency from 2.1 s to 0.16 s. On Kaggle's 2x T4 GPUs with Qwen3-4B, 4-bit AWQ made single-user decoding 2.2x faster and tensor parallelism across both GPUs gave 1.9x the peak throughput. Ships a Docker Compose stack with Prometheus and a Grafana dashboard generated from code.",
     category: "ML / AI",
     tags: ["vLLM", "LLM Serving", "Prometheus", "Grafana", "Docker", "Benchmarking"],
     githubUrl: "https://github.com/Ga-lib/open-llm-serving",
     imageUrl: "/projects/open-llm-serving.jpg",
     featured: true,
     year: 2026,
-    metrics: "Prefix cache: 2.7× faster TTFT",
+    metrics: "2× T4 GPUs: 1.9× peak throughput",
   },
   {
     id: "enrollhub",
@@ -705,7 +705,7 @@ export const experiences: Experience[] = [
     role: "Freelance ML Engineer & Software Developer",
     logo: "/experience/freelance-logo.svg",
     company: "Independent Contracts",
-    type: "BD & International Clients · Fiverr / Upwork",
+    type: "Direct clients in Bangladesh and abroad",
     period: "2023 – Present",
     bullets: [
       "Built ML models, data analysis pipelines, and predictive analytics reports (Tableau, Power BI, RapidMiner) for clients across Bangladesh and internationally.",
@@ -777,8 +777,8 @@ export const certifications: Certification[] = [
 // ─────────────────────────────────────────────────────────────
 export const personal = {
   name: "Wakib Jahan Galib",
-  role: "Machine Learning Engineer",
-  tagline: "Applied AI · Full-Stack Development · Data Science",
+  role: "AI Engineer",
+  tagline: "Machine Learning · Applied AI · Full-Stack Development",
   bio: "Computer Science graduate from North South University (2026) specialising in NLP, deep learning, and full-stack engineering. Built 10+ end-to-end ML systems achieving up to 99.28% model accuracy, and delivered 10+ paid projects for clients across Bangladesh and internationally. Undergraduate thesis: fine-tuning XLM-RoBERTa for Bengali NLP (89.33% F1).",
   email: "xahangalib19@gmail.com",
   phone: "+880 1648 375548",
