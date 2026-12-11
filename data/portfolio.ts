@@ -672,24 +672,28 @@ export const certifications: Certification[] = [
     issuer: "Coursera / AWS",
     year: "2021",
     url: "https://www.coursera.org/account/accomplishments/verify/T29TE8HTXH9G",
+    image: "/certifications/coursera-aws-python.jpg",
   },
   {
     name: "Python for Data Science",
     issuer: "IBM / Coursera",
     year: "2020",
     url: "https://www.credly.com/badges/d818c6f1-23ed-4df7-81aa-76ef6d5e554d?source=linked_in_profile",
+    image: "/certifications/ibm-python-data-science.jpg",
   },
   {
     name: "Introduction to Machine Learning",
-    issuer: "Coursera",
+    issuer: "Duke University / Coursera",
     year: "2021",
     url: "https://www.coursera.org/account/accomplishments/verify/U2N8AUNJNPP5",
+    image: "/certifications/coursera-duke-ml.jpg",
   },
   {
     name: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     year: "2021",
     url: "https://www.credly.com/badges/4c82ae44-6aee-4487-9e49-0786b0ed4ed6?source=linked_in_profile",
+    image: "/certifications/cisco-intro-cybersecurity.jpg",
   },
 ];
 

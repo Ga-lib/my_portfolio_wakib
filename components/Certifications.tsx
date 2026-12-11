@@ -9,6 +9,7 @@ import { certifications, type Certification } from "@/data/portfolio";
 const issuerColors: Record<string, string> = {
   "Coursera / AWS":          "from-orange-500/20 to-orange-600/10 border-orange-500/30 text-orange-300",
   "IBM / Coursera":          "from-blue-500/20 to-blue-600/10 border-blue-500/30 text-blue-300",
+  "Duke University / Coursera": "from-sky-500/20 to-sky-600/10 border-sky-500/30 text-sky-300",
   "Coursera":                "from-teal-500/20 to-teal-600/10 border-teal-500/30 text-teal-300",
   "Cisco Networking Academy":"from-green-500/20 to-green-600/10 border-green-500/30 text-green-300",
   "IEEE NSU Student Branch": "from-indigo-500/20 to-indigo-600/10 border-indigo-500/30 text-indigo-300",
