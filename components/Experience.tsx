@@ -1,11 +1,14 @@
 "use client";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { Briefcase, CheckCircle2 } from "lucide-react";
-import { experiences } from "@/data/portfolio";
+import Image from "next/image";
+import { Briefcase, CheckCircle2, X } from "lucide-react";
+import { experiences, type ExperienceImage } from "@/data/portfolio";
 
 export default function Experience() {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [open, setOpen] = useState<ExperienceImage | null>(null);
 
   return (
     <section id="experience" className="section-padding bg-gray-900/40">
@@ -69,6 +72,31 @@ export default function Experience() {
                     </motion.li>
                   ))}
                 </ul>
+
+                {exp.images && exp.images.length > 0 && (
+                  <div className="grid grid-cols-3 gap-3 mt-5">
+                    {exp.images.map((img) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        onClick={() => setOpen(img)}
+                        className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-700 hover:border-teal-500/50 transition-colors bg-gray-900"
+                        aria-label={`Enlarge photo: ${img.caption}`}
+                      >
+                        <Image
+                          src={img.src}
+                          alt={img.alt}
+                          fill
+                          sizes="(max-width: 640px) 33vw, 220px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <span className="absolute bottom-0 inset-x-0 bg-gray-950/80 text-[11px] text-gray-200 px-2 py-1 text-left truncate">
+                          {img.caption}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}
@@ -100,6 +128,40 @@ export default function Experience() {
           </motion.div>
         </div>
       </div>
+
+      {/* Enlarged photo */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+            onClick={() => setOpen(null)}
+          >
+            <motion.figure
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full"
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(null)}
+                className="absolute -top-3 -right-3 z-10 w-9 h-9 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-white hover:bg-gray-800"
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+              <div className="relative w-full h-[78vh]">
+                <Image src={open.src} alt={open.alt} fill sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" />
+              </div>
+              <figcaption className="text-center text-sm text-gray-300 mt-3">{open.caption}</figcaption>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

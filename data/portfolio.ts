@@ -26,12 +26,19 @@ export interface SkillGroup {
   skills: string[];
 }
 
+export interface ExperienceImage {
+  src: string;               // put image in /public/experience/ (or reuse another public image)
+  alt: string;
+  caption: string;
+}
+
 export interface Experience {
   role: string;
   company: string;
   type: string;
   period: string;
   bullets: string[];
+  images?: ExperienceImage[];
 }
 
 export interface AchievementImage {
@@ -648,6 +655,11 @@ export const experiences: Experience[] = [
       "Daily Japanese language classes with native Japanese teachers (JLPT N5 → N4, aiming for N3), including speaking and written tests.",
       "Japanese business etiquette, corporate culture, business communication, interview preparation and IT teamwork in Japanese business settings.",
       "With team TechTsunagu, won Third Prize (2nd runner-up) at the Nagasaki × Bangladesh Hackathon 2026, handling the AI features of the winning app.",
+    ],
+    images: [
+      { src: "/achievements/hackathon-team.jpg", alt: "Team TechTsunagu at the B-JET Center holding the 2nd runner-up board", caption: "Team at B-JET Center" },
+      { src: "/achievements/hackathon-banner.jpg", alt: "Nagasaki-Bangladesh Hackathon 2026 banner at BJIT Head Office", caption: "Hackathon 2026" },
+      { src: "/achievements/hackathon-certificate.jpg", alt: "Certificate of Award, Third Prize, Tech TSUNAGU", caption: "Third Prize" },
     ],
   },
   {
