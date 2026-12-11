@@ -1,14 +1,23 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
-import { Briefcase, CheckCircle2, X } from "lucide-react";
-import { experiences, type ExperienceImage } from "@/data/portfolio";
+import { Briefcase, CheckCircle2 } from "lucide-react";
+import { experiences, education } from "@/data/portfolio";
+
+function Logo({ src, alt }: { src: string; alt: string }) {
+  const svg = src.endsWith(".svg");
+  return (
+    <div className={`relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 shadow-lg shadow-black/30 ${svg ? "" : "bg-white p-1.5 border border-white/10"}`}>
+      <div className="relative w-full h-full">
+        <Image src={src} alt={alt} fill sizes="48px" className="object-contain" />
+      </div>
+    </div>
+  );
+}
 
 export default function Experience() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [open, setOpen] = useState<ExperienceImage | null>(null);
 
   return (
     <section id="experience" className="section-padding bg-gray-900/40">
@@ -37,9 +46,13 @@ export default function Experience() {
             >
               {/* Timeline line */}
               <div className="flex flex-col items-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-teal-600 to-teal-500 rounded-xl flex items-center justify-center shadow-lg shadow-teal-900/40 flex-shrink-0">
-                  <Briefcase size={18} className="text-white" />
-                </div>
+                {exp.logo ? (
+                  <Logo src={exp.logo} alt={`${exp.company} logo`} />
+                ) : (
+                  <div className="w-12 h-12 bg-gradient-to-br from-teal-600 to-teal-500 rounded-xl flex items-center justify-center shadow-lg shadow-teal-900/40 flex-shrink-0">
+                    <Briefcase size={20} className="text-white" />
+                  </div>
+                )}
                 {i < experiences.length - 1 && (
                   <div className="w-px flex-1 bg-gradient-to-b from-teal-500/40 to-transparent mt-2" />
                 )}
@@ -72,31 +85,6 @@ export default function Experience() {
                     </motion.li>
                   ))}
                 </ul>
-
-                {exp.images && exp.images.length > 0 && (
-                  <div className="grid grid-cols-3 gap-3 mt-5">
-                    {exp.images.map((img) => (
-                      <button
-                        key={img.src}
-                        type="button"
-                        onClick={() => setOpen(img)}
-                        className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-700 hover:border-teal-500/50 transition-colors bg-gray-900"
-                        aria-label={`Enlarge photo: ${img.caption}`}
-                      >
-                        <Image
-                          src={img.src}
-                          alt={img.alt}
-                          fill
-                          sizes="(max-width: 640px) 33vw, 220px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <span className="absolute bottom-0 inset-x-0 bg-gray-950/80 text-[11px] text-gray-200 px-2 py-1 text-left truncate">
-                          {img.caption}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             </motion.div>
           ))}
@@ -109,59 +97,29 @@ export default function Experience() {
             className="flex gap-6"
           >
             <div className="flex flex-col items-center">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-purple-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-900/40 flex-shrink-0">
-                <span className="text-white text-sm font-black">🎓</span>
-              </div>
+              {education.logo ? (
+                <Logo src={education.logo} alt={`${education.school} logo`} />
+              ) : (
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-purple-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-900/40 flex-shrink-0">
+                  <span className="text-white text-sm font-black">🎓</span>
+                </div>
+              )}
             </div>
             <div className="flex-1 glass rounded-2xl p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-lg font-black text-white">B.Sc. Computer Science & Engineering</h3>
-                  <p className="text-purple-400 font-semibold text-sm">North South University</p>
-                  <p className="text-gray-500 text-xs mt-0.5">CGPA: 3.23 / 4.00 · Thesis: Bengali NLP / XLM-RoBERTa</p>
+                  <h3 className="text-lg font-black text-white">{education.degree}</h3>
+                  <p className="text-purple-400 font-semibold text-sm">{education.school}</p>
+                  <p className="text-gray-500 text-xs mt-0.5">{education.details}</p>
                 </div>
                 <span className="px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-semibold rounded-lg">
-                  Jan 2026
+                  {education.date}
                 </span>
               </div>
             </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Enlarged photo */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
-            onClick={() => setOpen(null)}
-          >
-            <motion.figure
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full"
-            >
-              <button
-                type="button"
-                onClick={() => setOpen(null)}
-                className="absolute -top-3 -right-3 z-10 w-9 h-9 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-white hover:bg-gray-800"
-                aria-label="Close"
-              >
-                <X size={16} />
-              </button>
-              <div className="relative w-full h-[78vh]">
-                <Image src={open.src} alt={open.alt} fill sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" />
-              </div>
-              <figcaption className="text-center text-sm text-gray-300 mt-3">{open.caption}</figcaption>
-            </motion.figure>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -26,19 +26,21 @@ export interface SkillGroup {
   skills: string[];
 }
 
-export interface ExperienceImage {
-  src: string;               // put image in /public/experience/ (or reuse another public image)
-  alt: string;
-  caption: string;
-}
-
 export interface Experience {
   role: string;
   company: string;
   type: string;
   period: string;
   bullets: string[];
-  images?: ExperienceImage[];
+  logo?: string;             // put logo in /public/experience/ (square works best)
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  details: string;
+  date: string;
+  logo?: string;
 }
 
 export interface AchievementImage {
@@ -656,14 +658,10 @@ export const experiences: Experience[] = [
       "Japanese business etiquette, corporate culture, business communication, interview preparation and IT teamwork in Japanese business settings.",
       "With team TechTsunagu, won Third Prize (2nd runner-up) at the Nagasaki × Bangladesh Hackathon 2026, handling the AI features of the winning app.",
     ],
-    images: [
-      { src: "/achievements/hackathon-team.jpg", alt: "Team TechTsunagu at the B-JET Center holding the 2nd runner-up board", caption: "Team at B-JET Center" },
-      { src: "/achievements/hackathon-banner.jpg", alt: "Nagasaki-Bangladesh Hackathon 2026 banner at BJIT Head Office", caption: "Hackathon 2026" },
-      { src: "/achievements/hackathon-certificate.jpg", alt: "Certificate of Award, Third Prize, Tech TSUNAGU", caption: "Third Prize" },
-    ],
   },
   {
     role: "Freelance ML Engineer & Software Developer",
+    logo: "/experience/freelance-logo.svg",
     company: "Independent Contracts",
     type: "BD & International Clients · Fiverr / Upwork",
     period: "2023 – Present",
@@ -674,6 +672,16 @@ export const experiences: Experience[] = [
     ],
   },
 ];
+
+// ─────────────────────────────────────────────────────────────
+//  EDUCATION
+// ─────────────────────────────────────────────────────────────
+export const education: Education = {
+  degree: "B.Sc. Computer Science & Engineering",
+  school: "North South University",
+  details: "CGPA: 3.23 / 4.00 · Thesis: Bengali NLP / XLM-RoBERTa",
+  date: "Jan 2026",
+};
 
 // ─────────────────────────────────────────────────────────────
 //  CERTIFICATIONS
