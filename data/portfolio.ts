@@ -60,8 +60,9 @@ export interface Achievement {
 export interface Certification {
   name: string;
   issuer: string;
-  year: string;
-  url?: string;
+  year: string;              // leave "" if unknown
+  url?: string;              // verification link
+  image?: string;            // put image in /public/certifications/
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -654,6 +655,18 @@ export const experiences: Experience[] = [
 //  CERTIFICATIONS
 // ─────────────────────────────────────────────────────────────
 export const certifications: Certification[] = [
+  {
+    name: "AWS Cloud Practitioner Workshop",
+    issuer: "IEEE NSU Student Branch",
+    year: "",
+    image: "/certifications/ieee-aws-cloud-practitioner.jpg",
+  },
+  {
+    name: "Docker & Kubernetes Essentials Workshop",
+    issuer: "IEEE NSU Student Branch",
+    year: "",
+    image: "/certifications/ieee-docker-kubernetes.jpg",
+  },
   {
     name: "Building Modern Python Applications on AWS",
     issuer: "Coursera / AWS",
