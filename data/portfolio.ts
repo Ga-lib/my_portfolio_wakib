@@ -639,6 +639,18 @@ export const skillGroups: SkillGroup[] = [
 // ─────────────────────────────────────────────────────────────
 export const experiences: Experience[] = [
   {
+    role: "Trainee (16th Batch)",
+    company: "B-JET: Bangladesh–Japan ICT Engineers' Training Program",
+    type: "B-JET Centre, North South University · Full-time training for Japan's IT industry",
+    period: "Oct 2026 – Mar 2027 (in progress)",
+    bullets: [
+      "Selected for a full-time training program that prepares Bangladeshi ICT engineers to work with Japanese companies; started with JICA and the Bangladesh Computer Council and now run by North South University with Japanese partners.",
+      "Daily Japanese language classes with native Japanese teachers (JLPT N5 → N4, aiming for N3), including speaking and written tests.",
+      "Japanese business etiquette, corporate culture, business communication, interview preparation and IT teamwork in Japanese business settings.",
+      "With team TechTsunagu, won Third Prize (2nd runner-up) at the Nagasaki × Bangladesh Hackathon 2026, handling the AI features of the winning app.",
+    ],
+  },
+  {
     role: "Freelance ML Engineer & Software Developer",
     company: "Independent Contracts",
     type: "BD & International Clients · Fiverr / Upwork",
