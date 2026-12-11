@@ -635,14 +635,14 @@ export const activities: Activity[] = [
     org: "Samsung R&D Institute Bangladesh",
     year: "",
     description: "Competed in Samsung R&D Institute Bangladesh's national programming contest for university students.",
-    icon: "code",
+    logo: "/experience/samsung-logo.png",
   },
   {
     title: "Masters of Ideation 2025",
     org: "NSU Young Entrepreneurs Society (NSU YES!)",
     year: "",
     description: "Took part in a national business case-solving competition, building strategies for real-world business challenges.",
-    icon: "idea",
+    logo: "/experience/nsu-yes-logo.png",
   },
 ];
 
