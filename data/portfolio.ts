@@ -382,11 +382,11 @@ export const projects: Project[] = [
   {
     id: "accent-classification",
     title: "Bengali Accent Classification",
-    description: "Deep learning audio classifier for 39 Bangladeshi district accents, deployed as a real-time Flutter Web app.",
+    description: "Deep learning audio classifier for 39 Bangladeshi district accents, with a Flutter app front end (model not yet connected to the app).",
     longDescription:
-      "Self-curated 9,000-sample dataset across 39 Bangladeshi district accents. Achieved 85% accuracy. Deployed as a Flutter Web app with a C++ audio preprocessing pipeline for real-time browser inference.",
+      "Self-curated 9,000-sample dataset across 39 Bangladeshi district accents. Achieved 85% accuracy. Built a Flutter app front end with accounts, recording and audio history; connecting it to the trained model is the next step.",
     category: "ML / AI",
-    tags: ["Python", "Deep Learning", "Librosa", "Dart", "Flutter Web", "C++"],
+    tags: ["Python", "Deep Learning", "Librosa", "Dart", "Flutter"],
     githubUrl: "https://github.com/Ga-lib/CSE499-Senior-Design-Project",
     imageUrl: "/projects/accent-classification.jpg",
     featured: false,
