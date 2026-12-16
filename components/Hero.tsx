@@ -8,7 +8,7 @@ const stats = [
   { value: "10+",    label: "ML Systems Built" },
   { value: "99.28%", label: "Best Model Accuracy" },
   { value: "10+",    label: "Client Projects" },
-  { value: "89.33%", label: "Thesis F1-Score" },
+  { value: "89.41%", label: "Thesis F1-Score" },
 ];
 
 export default function Hero() {

@@ -779,7 +779,7 @@ export const personal = {
   name: "Wakib Jahan Galib",
   role: "AI Engineer",
   tagline: "Machine Learning · Applied AI · Full-Stack Development",
-  bio: "Computer Science graduate from North South University (2026) specialising in NLP, deep learning, and full-stack engineering. Built 10+ end-to-end ML systems achieving up to 99.28% model accuracy, and delivered 10+ paid projects for clients across Bangladesh and internationally. Undergraduate thesis: fine-tuning XLM-RoBERTa for Bengali NLP (89.33% F1).",
+  bio: "Computer Science graduate from North South University (2026) specialising in NLP, deep learning, and full-stack engineering. Built 10+ end-to-end ML systems achieving up to 99.28% model accuracy, and delivered 10+ paid projects for clients across Bangladesh and internationally. Undergraduate thesis: fine-tuning XLM-RoBERTa for Bengali NLP (89.41% F1).",
   email: "xahangalib19@gmail.com",
   phone: "+880 1648 375548",
   location: "Dhaka, Bangladesh",
