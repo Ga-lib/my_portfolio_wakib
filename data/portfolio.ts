@@ -441,14 +441,14 @@ export const projects: Project[] = [
     title: "BD Seismic TCN Forecaster",
     description: "Temporal Convolutional Network for earthquake magnitude prediction with dilated causal convolutions.",
     longDescription:
-      "TCN with dilated causal Conv1D layers and residual blocks using TensorFlow/Keras. Bypasses vanishing gradient issues in deep temporal models. Achieved RMSE 0.9412, MAE 0.8502. Full actual-vs-predicted visualisation output.",
+      "TCN with dilated causal Conv1D layers and residual blocks using TensorFlow/Keras. Bypasses vanishing gradient issues in deep temporal models. Reached RMSE 0.94 and MAE 0.85, measured on the training sequences (a held-out test split is the next step). Full actual-vs-predicted visualisation output.",
     category: "Data",
     tags: ["Python", "TensorFlow", "TCN", "Time-Series", "Seismology"],
     githubUrl: "https://github.com/Ga-lib/earthquake-magnitude-tcn-prediction",
     imageUrl: "/projects/seismic-tcn.jpg",
     featured: false,
     year: 2024,
-    metrics: "RMSE 0.9412 · MAE 0.8502",
+    metrics: "Train RMSE 0.94 · MAE 0.85",
   },
   {
     id: "boston-housing",
