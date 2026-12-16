@@ -7,7 +7,7 @@ import { personal } from "@/data/portfolio";
 const stats = [
   { value: "10+",    label: "ML Systems Built" },
   { value: "99.28%", label: "Best Model Accuracy" },
-  { value: "10+",    label: "Client Projects" },
+  { value: "30+",    label: "Public Projects" },
   { value: "89.41%", label: "Thesis F1-Score" },
 ];
 

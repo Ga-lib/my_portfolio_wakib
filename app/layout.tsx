@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Wakib Jahan Galib | AI Engineer",
   description:
-    "Portfolio of Wakib Jahan Galib — AI Engineer (machine learning) specialising in NLP, deep learning, and full-stack development. 10+ ML projects, 10+ paid client engagements.",
+    "Portfolio of Wakib Jahan Galib — AI Engineer (machine learning) specialising in NLP, deep learning, and full-stack development. 30+ public projects, freelancing since 2023.",
   keywords: ["Machine Learning", "NLP", "Deep Learning", "PyTorch", "Full-Stack", "Bangladesh"],
   authors: [{ name: "Wakib Jahan Galib" }],
   openGraph: {
