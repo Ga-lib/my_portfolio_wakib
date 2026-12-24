@@ -589,7 +589,7 @@ export const projects: Project[] = [
     title: "BizPilot AI: Business Intelligence Workspace",
     description: "Import company data from CSV and explore revenue, accounts and regions on a dashboard, with evidence-first answers and PDF reports.",
     longDescription:
-      "Multi-tenant BI workspace: every metric is computed deterministically with pandas, and the Business Analyst answers show the source file, columns, row count and calculation, so nothing is invented. Supabase Auth, Postgres with row-level security and a private Storage bucket keep each organisation's data separate. Next.js 14 dashboard, FastAPI API, executive PDF reports, deployed on Render with CI.",
+      "Multi-tenant BI workspace: every metric is computed deterministically with pandas, and the Business Analyst answers show the source file, columns, row count and calculation, so nothing is invented. Supabase Auth, Postgres with row-level security and a private Storage bucket keep each organisation's data separate. Next.js 16 dashboard, FastAPI API, executive PDF reports, deployed on Render with CI.",
     category: "Data",
     tags: ["Next.js", "FastAPI", "pandas", "Supabase", "Row-Level Security", "Recharts"],
     githubUrl: "https://github.com/Ga-lib/BizPilot-AI",
