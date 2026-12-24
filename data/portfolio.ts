@@ -280,6 +280,21 @@ export const projects: Project[] = [
     metrics: "99% statement coverage · Free hosting",
   },
   {
+    id: "afterword",
+    title: "Afterword: AI Meeting Workspace with Line-Level Sources",
+    description: "Paste a meeting transcript and get the decisions, tasks and owners, each linked to the line where it was said. Try it without signing up.",
+    longDescription:
+      "One model reads the meeting and another answers questions across every meeting in the workspace. Code checks the output: an item with no supporting line is dropped, owners and deadlines must appear in the transcript, and an answer without a source is refused. Teams have owners, editors and viewers, one-time invite links, and a task board that refuses to overwrite someone else's change. Passwords are hashed with scrypt in a Durable Object, and AI use is limited per person and for the whole site. Scored on 8 hand-labelled meetings, including one in Bangla and one that tries to give the AI orders.",
+    category: "ML / AI",
+    tags: ["TypeScript", "React", "Hono", "Cloudflare Workers", "D1", "Workers AI", "Playwright"],
+    githubUrl: "https://github.com/Ga-lib/ai-meeting-workspace",
+    liveUrl: "https://afterword.xahangalib19.workers.dev",
+    imageUrl: "/projects/afterword.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "14/15 tasks found, none invented · 55 tests + browser tests",
+  },
+  {
     id: "dakbox",
     title: "Dakbox: Form Inbox SaaS with Billing & Admin Dashboard",
     description: "A complete SaaS product: point a website form at a link and read the messages in one inbox. Try it without signing up.",
