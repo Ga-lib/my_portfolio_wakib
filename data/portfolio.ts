@@ -295,6 +295,21 @@ export const projects: Project[] = [
     metrics: "68 tests + browser tests on desktop and phone",
   },
   {
+    id: "boithok",
+    title: "Boithok: Real-Time Documents & Task Boards",
+    description: "A small Notion and Trello in one: several people edit pages and move cards together, live. Try it without signing up.",
+    longDescription:
+      "Document text is a Yjs CRDT, so people can type in the same sentence, even offline, and their edits merge. Boards, comments and pages go through one Durable Object per workspace, which puts every change in order and sends it to everyone over WebSocket. The screen shows your own change at once and corrects itself if the server refuses it. Four roles are enforced on the server, and a changed role applies at once to pages that are already open. Comments stay attached to their words while others edit. Tests drive two real browsers in one workspace, on a local copy and on the live site.",
+    category: "Web",
+    tags: ["TypeScript", "React", "Yjs", "WebSocket", "Cloudflare Workers", "Durable Objects", "Playwright"],
+    githubUrl: "https://github.com/Ga-lib/realtime-collab-workspace",
+    liveUrl: "https://boithok.xahangalib19.workers.dev",
+    imageUrl: "/projects/boithok.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "21 integration tests + two-browser tests",
+  },
+  {
     id: "tapwire",
     title: "Tapwire: Webhook Inbox, API Tester & Uptime Monitor",
     description: "Developer tool that shows webhooks live, checks their signatures, tests APIs and watches uptime. No sign-up needed.",
