@@ -322,7 +322,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/boithok.jpg",
     featured: true,
     year: 2026,
-    metrics: "29 integration tests + 16 browser tests",
+    metrics: "38 integration tests + 19 browser tests",
   },
   {
     id: "tapwire",
