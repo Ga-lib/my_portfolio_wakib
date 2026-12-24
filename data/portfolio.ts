@@ -292,7 +292,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/afterword.jpg",
     featured: true,
     year: 2026,
-    metrics: "14/15 tasks found, none invented · 55 tests + browser tests",
+    metrics: "14/15 tasks found, none invented · 57 tests + browser tests",
   },
   {
     id: "dakbox",
