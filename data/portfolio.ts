@@ -348,6 +348,7 @@ export const projects: Project[] = [
     category: "ML / AI",
     tags: ["RAG", "React", "TypeScript", "Node.js", "WebSocket", "Firestore"],
     githubUrl: "https://github.com/Ga-lib/ai-customer-support-agent",
+    liveUrl: "https://supportpilot-agent.cloud.run",
     imageUrl: "/projects/supportpilot.jpg",
     featured: false,
     year: 2026,
