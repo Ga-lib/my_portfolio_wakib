@@ -280,6 +280,21 @@ export const projects: Project[] = [
     metrics: "99% statement coverage · Free hosting",
   },
   {
+    id: "tapwire",
+    title: "Tapwire: Webhook Inbox, API Tester & Uptime Monitor",
+    description: "Developer tool that shows webhooks live, checks their signatures, tests APIs and watches uptime. No sign-up needed.",
+    longDescription:
+      "Each webhook URL has its own Durable Object, which stores the requests, streams them to the browser over WebSocket and retries failed deliveries up to five times. Signature checks cover GitHub, Stripe, Shopify, Slack, Standard Webhooks and plain HMAC, and say why a check failed. The API tester and the scheduled monitors share one set of assertions, with p50 and p95 speed, incidents, alerts and a cached public status page. The REST API has a generated OpenAPI document, and a command-line tool brings live webhooks to localhost. After every push, a real Chrome test runs against the live site.",
+    category: "Web",
+    tags: ["TypeScript", "Hono", "React", "Cloudflare Workers", "Durable Objects", "WebSocket", "OpenAPI"],
+    githubUrl: "https://github.com/Ga-lib/tapwire",
+    liveUrl: "https://tapwire.pages.dev",
+    imageUrl: "/projects/tapwire.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "71 tests · Checked live after every push",
+  },
+  {
     id: "supportpilot",
     title: "SupportPilot: Customer Support Agent",
     description: "Answers support questions from company documents, checks orders and refunds step by step, and hands hard cases to a person.",
