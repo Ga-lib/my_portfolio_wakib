@@ -329,7 +329,7 @@ export const projects: Project[] = [
     title: "Tapwire: Webhook Inbox, API Tester & Uptime Monitor",
     description: "Developer tool that shows webhooks live, checks their signatures, tests APIs and watches uptime. No sign-up needed.",
     longDescription:
-      "Each webhook URL has its own Durable Object, which stores the requests, streams them to the browser over WebSocket and retries failed deliveries up to five times. Signature checks cover GitHub, Stripe, Shopify, Slack, Standard Webhooks and plain HMAC, and say why a check failed. The API tester and the scheduled monitors share one set of assertions, with p50 and p95 speed, incidents, alerts and a cached public status page. The REST API has a generated OpenAPI document, and a command-line tool brings live webhooks to localhost. After every push, a real Chrome test runs against the live site.",
+      "Each webhook URL has its own Durable Object, which stores the requests, streams them to the browser over WebSocket and retries failed deliveries up to five times. Signature checks cover GitHub, Stripe, Shopify, Slack, Standard Webhooks and plain HMAC, and say why a check failed. Events that were sent twice are marked, two requests can be compared line by line, and one can be shared through a link that hides secrets. The API tester and the scheduled monitors share one set of assertions, with p50 and p95 speed, incidents, alerts and a cached public status page. The REST API has a generated OpenAPI document, and a command-line tool brings live webhooks to localhost. A real Chrome test runs against the live site every day and after every push.",
     category: "Web",
     tags: ["TypeScript", "Hono", "React", "Cloudflare Workers", "Durable Objects", "WebSocket", "OpenAPI"],
     githubUrl: "https://github.com/Ga-lib/tapwire",
@@ -337,7 +337,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/tapwire.jpg",
     featured: true,
     year: 2026,
-    metrics: "71 tests · Checked live after every push",
+    metrics: "80+ tests · Checked live every day",
   },
   {
     id: "supportpilot",
