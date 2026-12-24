@@ -280,6 +280,21 @@ export const projects: Project[] = [
     metrics: "99% statement coverage · Free hosting",
   },
   {
+    id: "dakbox",
+    title: "Dakbox: Form Inbox SaaS with Billing & Admin Dashboard",
+    description: "A complete SaaS product: point a website form at a link and read the messages in one inbox. Try it without signing up.",
+    longDescription:
+      "Workspaces have teams, one-time invites, API keys and three plans. Every message is counted in a single SQL statement that also checks the limit, so messages arriving together cannot slip past it. Messages over the limit are held and open after an upgrade. All payment events go through one function that ignores repeats and late arrivals, with a built-in test provider and a Stripe adapter; payments run in test mode. The admin dashboard shows revenue, growth and customers close to their limit. There is a REST API with an OpenAPI file, and signed webhooks that cannot reach private networks.",
+    category: "Web",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Tailwind CSS", "Playwright", "OpenAPI"],
+    githubUrl: "https://github.com/Ga-lib/dakbox",
+    liveUrl: "https://dakbox.onrender.com",
+    imageUrl: "/projects/dakbox.jpg",
+    featured: true,
+    year: 2026,
+    metrics: "68 tests + browser tests on desktop and phone",
+  },
+  {
     id: "tapwire",
     title: "Tapwire: Webhook Inbox, API Tester & Uptime Monitor",
     description: "Developer tool that shows webhooks live, checks their signatures, tests APIs and watches uptime. No sign-up needed.",
