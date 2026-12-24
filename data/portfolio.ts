@@ -314,7 +314,7 @@ export const projects: Project[] = [
     title: "Boithok: Real-Time Documents & Task Boards",
     description: "A small Notion and Trello in one: several people edit pages and move cards together, live. Try it without signing up.",
     longDescription:
-      "Document text is a Yjs CRDT, so people can type in the same sentence, even offline, and their edits merge. Boards, comments and pages go through one Durable Object per workspace, which puts every change in order and sends it to everyone over WebSocket. The screen shows your own change at once and corrects itself if the server refuses it. Four roles are enforced on the server, and a changed role applies at once to pages that are already open. Comments stay attached to their words while others edit. Tests drive two real browsers in one workspace, on a local copy and on the live site.",
+      "Document text is a Yjs CRDT, so people can type in the same sentence, even offline, and their edits merge. Boards, comments and pages go through one Durable Object per workspace, which puts every change in order and sends it to everyone over WebSocket. The screen shows your own change at once and corrects itself if the server refuses it. Four roles are enforced on the server, and a changed role applies at once to pages that are already open. Comments stay attached to their words while others edit, and every page keeps a version history. Tests drive two real browsers in one workspace, on a local copy and on the live site.",
     category: "Web",
     tags: ["TypeScript", "React", "Yjs", "WebSocket", "Cloudflare Workers", "Durable Objects", "Playwright"],
     githubUrl: "https://github.com/Ga-lib/realtime-collab-workspace",
@@ -322,7 +322,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/boithok.jpg",
     featured: true,
     year: 2026,
-    metrics: "21 integration tests + two-browser tests",
+    metrics: "29 integration tests + 16 browser tests",
   },
   {
     id: "tapwire",
