@@ -282,9 +282,9 @@ export const projects: Project[] = [
   {
     id: "afterword",
     title: "Afterword: AI Meeting Workspace with Line-Level Sources",
-    description: "Paste a meeting transcript and get the decisions, tasks and owners, each linked to the line where it was said. Try it without signing up.",
+    description: "Add a meeting recording or transcript and get the decisions, tasks and owners, each linked to the line where it was said. Try it without signing up.",
     longDescription:
-      "One model reads the meeting and another answers questions across every meeting in the workspace. Code checks the output: an item with no supporting line is dropped, owners and deadlines must appear in the transcript, and an answer without a source is refused. Teams have owners, editors and viewers, one-time invite links, and a task board that refuses to overwrite someone else's change. Passwords are hashed with scrypt in a Durable Object, and AI use is limited per person and for the whole site. Scored on 8 hand-labelled meetings, including one in Bangla and one that tries to give the AI orders.",
+      "One model reads the meeting and another answers questions across every meeting in the workspace. Code checks the output: an item with no supporting line is dropped, owners and deadlines must appear in the transcript, and an answer without a source is refused. Recordings are cut into pieces in the browser, written down by Whisper, and refused when the model is not sure which language is spoken. Teams have owners, editors and viewers, one-time invite links, and a task board that refuses to overwrite someone else's change. Passwords are hashed with scrypt in a Durable Object, and AI use is limited per person and for the whole site. Scored on 8 hand-labelled meetings, including one in Bangla and one that tries to give the AI orders.",
     category: "ML / AI",
     tags: ["TypeScript", "React", "Hono", "Cloudflare Workers", "D1", "Workers AI", "Playwright"],
     githubUrl: "https://github.com/Ga-lib/ai-meeting-workspace",
@@ -292,7 +292,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/afterword.jpg",
     featured: true,
     year: 2026,
-    metrics: "14/15 tasks found, none invented · 57 tests + browser tests",
+    metrics: "14/15 tasks found, none invented · 9/9 answers with the right source · 68 tests + browser tests",
   },
   {
     id: "dakbox",
