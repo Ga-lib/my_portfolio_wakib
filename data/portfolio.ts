@@ -512,7 +512,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/documind-rag.jpg",
     featured: false,
     year: 2026,
-    metrics: "Per-user isolation with RLS",
+    metrics: "Private files for each user",
   },
   {
     id: "cv-genius",
@@ -598,7 +598,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/bizpilot.jpg",
     featured: false,
     year: 2026,
-    metrics: "Evidence-first answers · RLS",
+    metrics: "Evidence-first answers · Tenant isolation",
   },
   {
     id: "stock-forecaster",
