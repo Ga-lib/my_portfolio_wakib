@@ -408,6 +408,7 @@ export const projects: Project[] = [
     category: "ML / AI",
     tags: ["LLM", "Bangla NLP", "FastAPI", "React", "TypeScript", "Speech-to-Text", "Pyodide"],
     githubUrl: "https://github.com/Ga-lib/adda-ai",
+    liveUrl: "https://adda-7tgv.onrender.com",
     imageUrl: "/projects/adda.jpg",
     featured: false,
     year: 2026,
