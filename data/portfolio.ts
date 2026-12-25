@@ -473,6 +473,22 @@ export const projects: Project[] = [
     metrics: "612 kanji · 3,500 words · Stroke checker",
   },
   {
+    id: "the-null-test",
+    title: "The Null Test: Psychological Mystery Game",
+    description: "Browser game about a sealed observation room that changes when you stop watching it. Five chapters where earlier choices alter the evidence and the ending.",
+    longDescription:
+      "A mobile-first mystery game with five playable chapters, two of them hidden finales. Decisions in the first three chapters combine into eight main outcomes, and the final room adds eight verdicts of its own. Players look, touch, wait and keep a log while objects change between intervals. Progress is saved in the browser and can be exported and imported as a backup, with no account or server. Built with Phaser 3 and vanilla JavaScript, with original SVG artwork. GitHub Actions runs the logic tests, deploys to GitHub Pages and then checks the live game with Playwright on desktop and mobile layouts.",
+    category: "Web",
+    tags: ["JavaScript", "Phaser 3", "SVG", "PWA", "Playwright", "GitHub Actions"],
+    githubUrl: "https://github.com/Ga-lib/the-null-test",
+    liveUrl: "https://ga-lib.github.io/the-null-test/",
+    liveLabel: "Play",
+    imageUrl: "/projects/the-null-test.jpg",
+    featured: false,
+    year: 2026,
+    metrics: "5 chapters · 8 main outcomes · 37 logic tests",
+  },
+  {
     id: "arenadesk",
     title: "ArenaDesk: Sports Venue Booking Desktop App",
     description: "Java Swing desktop app for multi-sport venues: bookings, schedules, customers, staff and revenue reports, with light and dark themes.",
