@@ -594,6 +594,7 @@ export const projects: Project[] = [
     category: "Data",
     tags: ["Next.js", "FastAPI", "pandas", "PostgreSQL", "Multi-tenant", "Recharts"],
     githubUrl: "https://github.com/Ga-lib/BizPilot-AI",
+    liveUrl: "https://bizpilot-web-mjyi.onrender.com",
     imageUrl: "/projects/bizpilot.jpg",
     featured: false,
     year: 2026,
