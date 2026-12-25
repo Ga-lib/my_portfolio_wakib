@@ -405,6 +405,7 @@ export const projects: Project[] = [
     category: "ML / AI",
     tags: ["LLM Agents", "LangGraph", "FastAPI", "pandas", "React", "TypeScript", "Firestore", "Docker"],
     githubUrl: "https://github.com/Ga-lib/ai-data-analyst-platform",
+    liveUrl: "https://ai-data-analyst-web-sof7.onrender.com",
     imageUrl: "/projects/ai-data-analyst.jpg",
     featured: true,
     year: 2026,
