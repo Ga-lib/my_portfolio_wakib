@@ -178,6 +178,21 @@ export const projects: Project[] = [
     metrics: "Human-approved diffs · 90 tests",
   },
   {
+    id: "adda",
+    title: "Adda: Bangla and English AI Assistant",
+    description: "Personal assistant that chats in Bangla and English, answers from your own files with page citations, and takes voice input.",
+    longDescription:
+      "Works on a computer or as an installed phone app. It reads PDF and text files and shows the page each answer came from, does sums with a real calculator, remembers facts you ask it to keep, and runs Python safely in the browser. The model provider can be swapped in the settings. Speech was measured on FLEURS clips: English is accurate, while Bangla speech is still experimental, and the app says so.",
+    category: "ML / AI",
+    tags: ["LLM", "Bangla NLP", "FastAPI", "React", "TypeScript", "Speech-to-Text", "Pyodide"],
+    githubUrl: "https://github.com/Ga-lib/adda-ai",
+    liveUrl: "https://adda-7tgv.onrender.com",
+    imageUrl: "/projects/adda.jpg",
+    featured: false,
+    year: 2026,
+    metrics: "Bangla + English · Page citations",
+  },
+  {
     id: "ai-software-engineer",
     title: "Multi-Agent AI Software Engineer",
     description: "Six LangGraph agents plan, research, code, review, test and document a feature from one plain-English request.",
@@ -398,21 +413,6 @@ export const projects: Project[] = [
     featured: false,
     year: 2026,
     metrics: "Cited answers · Human handoff",
-  },
-  {
-    id: "adda",
-    title: "Adda: Bangla and English AI Assistant",
-    description: "Personal assistant that chats in Bangla and English, answers from your own files with page citations, and takes voice input.",
-    longDescription:
-      "Works on a computer or as an installed phone app. It reads PDF and text files and shows the page each answer came from, does sums with a real calculator, remembers facts you ask it to keep, and runs Python safely in the browser. The model provider can be swapped in the settings. Speech was measured on FLEURS clips: English is accurate, while Bangla speech is still experimental, and the app says so.",
-    category: "ML / AI",
-    tags: ["LLM", "Bangla NLP", "FastAPI", "React", "TypeScript", "Speech-to-Text", "Pyodide"],
-    githubUrl: "https://github.com/Ga-lib/adda-ai",
-    liveUrl: "https://adda-7tgv.onrender.com",
-    imageUrl: "/projects/adda.jpg",
-    featured: false,
-    year: 2026,
-    metrics: "Bangla + English · Page citations",
   },
   {
     id: "hybrid-search-rag",
