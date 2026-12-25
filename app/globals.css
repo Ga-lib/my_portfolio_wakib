@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 html { scroll-behavior: smooth; }
-body { background-color: #030712; color: white; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { background-color: #030712; color: white; -webkit-font-smoothing: antialiased; }
 *::selection { background-color: rgba(20,184,166,0.3); color: rgb(94,234,212); }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #030712; }
@@ -23,7 +23,7 @@ body { background-color: #030712; color: white; overflow-x: clip; -webkit-font-s
 .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(14,124,134,0.2); }
 
-.section-padding { padding-top: 6rem; padding-bottom: 6rem; padding-left: 1rem; padding-right: 1rem; }
+.section-padding { overflow-x: clip; padding-top: 6rem; padding-bottom: 6rem; padding-left: 1rem; padding-right: 1rem; }
 @media (min-width: 640px) { .section-padding { padding-left: 1.5rem; padding-right: 1.5rem; } }
 @media (min-width: 1024px) { .section-padding { padding-left: 2rem; padding-right: 2rem; } }
 
