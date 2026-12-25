@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 html { scroll-behavior: smooth; }
-body { background-color: #030712; color: white; -webkit-font-smoothing: antialiased; }
+body { background-color: #030712; color: white; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 *::selection { background-color: rgba(20,184,166,0.3); color: rgb(94,234,212); }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #030712; }

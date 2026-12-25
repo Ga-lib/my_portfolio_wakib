@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ExternalLink, X, Tag, Calendar, TrendingUp } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { projects, type Category } from "@/data/portfolio";
+import { demoHref } from "@/lib/demo";
 
 const categories: Category[] = ["All", "ML / AI", "Java", "Web", "Data", "Mobile", "Systems"];
 
@@ -160,7 +161,7 @@ export default function Projects() {
                     )}
                     {proj.liveUrl && (
                       <a
-                        href={proj.liveUrl}
+                        href={demoHref(proj)}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
@@ -277,7 +278,7 @@ export default function Projects() {
                   )}
                   {selected.liveUrl && (
                     <a
-                      href={selected.liveUrl}
+                      href={demoHref(selected)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-2 py-3 bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-xl transition-colors"

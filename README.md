@@ -19,8 +19,11 @@ All content lives in one typed data file, [`data/portfolio.ts`](data/portfolio.t
 app/          layout and page (App Router)
 components/   Hero, About, Projects, Skills, Experience, Certifications, Contact
 data/         portfolio.ts, the single source of content
+lib/          demo.ts, decides which demos need a start page
 public/       CV, photo, project images
 ```
+
+Some demos run on free servers that sleep. Their links open `/demo/<id>`, which waits until the server answers and then opens the demo, so visitors never land on an error page.
 
 ## Run locally
 
