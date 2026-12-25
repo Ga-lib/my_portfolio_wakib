@@ -503,9 +503,9 @@ export const projects: Project[] = [
     title: "DocuMind RAG: Chat with Your PDFs",
     description: "Sign in, upload PDFs and ask questions; answers come from retrieved passages with source citations, and each user sees only their own files.",
     longDescription:
-      "FastAPI app with Supabase Auth, a private Storage bucket and Postgres with pgvector. PDFs are validated, split into chunks and embedded with FastEmbed (ONNX, small memory footprint), and Groq writes answers grounded in the retrieved passages with citations. Row-level security and a user-scoped vector search keep every user's documents private. Duplicate detection, per-document questions, Docker deployment and a health endpoint.",
+      "FastAPI app with its own email and password accounts, and Postgres with pgvector. PDFs are validated, split into chunks and embedded with FastEmbed (ONNX, small memory footprint), and Groq writes answers grounded in the retrieved passages with citations. Every query and vector search is limited to the signed-in user, so documents stay private. Duplicate detection, per-document questions, Docker deployment and a health endpoint.",
     category: "ML / AI",
-    tags: ["RAG", "pgvector", "Supabase", "FastAPI", "FastEmbed", "Groq", "Docker"],
+    tags: ["RAG", "pgvector", "PostgreSQL", "FastAPI", "FastEmbed", "Groq", "Docker"],
     githubUrl: "https://github.com/Ga-lib/Documind-RAG",
     liveUrl: "https://documind-rag-vled.onrender.com",
     imageUrl: "/projects/documind-rag.jpg",
@@ -589,9 +589,9 @@ export const projects: Project[] = [
     title: "BizPilot AI: Business Intelligence Workspace",
     description: "Import company data from CSV and explore revenue, accounts and regions on a dashboard, with evidence-first answers and PDF reports.",
     longDescription:
-      "Multi-tenant BI workspace: every metric is computed deterministically with pandas, and the Business Analyst answers show the source file, columns, row count and calculation, so nothing is invented. Supabase Auth, Postgres with row-level security and a private Storage bucket keep each organisation's data separate. Next.js 16 dashboard, FastAPI API, executive PDF reports, deployed on Render with CI.",
+      "Multi-tenant BI workspace: every metric is computed deterministically with pandas, and the Business Analyst answers show the source file, columns, row count and calculation, so nothing is invented. Every saved-data query checks workspace membership in Postgres, so each organisation's data stays separate. Next.js 16 dashboard, FastAPI API, executive PDF reports, deployed on Render with CI.",
     category: "Data",
-    tags: ["Next.js", "FastAPI", "pandas", "Supabase", "Row-Level Security", "Recharts"],
+    tags: ["Next.js", "FastAPI", "pandas", "PostgreSQL", "Multi-tenant", "Recharts"],
     githubUrl: "https://github.com/Ga-lib/BizPilot-AI",
     liveUrl: "https://bizpilot-web-mjyi.onrender.com",
     imageUrl: "/projects/bizpilot.jpg",
