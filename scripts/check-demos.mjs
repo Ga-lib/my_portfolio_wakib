@@ -1,0 +1,44 @@
+// Opens every live demo the way a visitor does: from the portfolio, in a real browser, one at a time.
+// Run: node scripts/check-demos.mjs [project id ...]
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright";
+import { projects } from "../data/portfolio.ts";
+
+const SITE = process.env.SITE ?? "https://my-portfolio-wakib.vercel.app";
+const WAIT_MS = 240_000;
+const BROKEN = /application error|internal server error|bad gateway|service unavailable|gone to sleep|page not found|this page could not be found/i;
+
+const only = process.argv.slice(2);
+const demos = projects.filter((p) => p.liveUrl && (!only.length || only.includes(p.id)));
+
+await mkdir("demo-screenshots", { recursive: true });
+const browser = await chromium.launch();
+const rows = [];
+
+for (const { id, liveUrl } of demos) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const host = new URL(liveUrl).hostname;
+  const start = Date.now();
+  let problem = "";
+  try {
+    const first = await page.goto(host.endsWith(".onrender.com") ? `${SITE}/demo/${id}` : liveUrl, { timeout: 90_000 });
+    if (!first?.ok()) problem = `answered ${first?.status()}`;
+    await page.waitForURL((url) => url.hostname === host, { timeout: WAIT_MS, waitUntil: "load" });
+    const opened = Math.round((Date.now() - start) / 1000);
+    await page.waitForTimeout(5000);
+    const text = (await page.innerText("body")).trim();
+    if (!problem && text.length < 20) problem = "page is empty";
+    if (!problem && BROKEN.test(text)) problem = `page says "${text.match(BROKEN)[0]}"`;
+    rows.push([id, problem || "ok", `${opened} s`, (await page.title()).replaceAll("|", "-")]);
+  } catch (error) {
+    problem = error.message.split("\n")[0];
+    rows.push([id, problem, `${Math.round((Date.now() - start) / 1000)} s`, ""]);
+  }
+  await page.screenshot({ path: `demo-screenshots/${id}.png` }).catch(() => {});
+  await page.close();
+}
+await browser.close();
+
+console.log("| Demo | Result | Opened after | Page title |\n| --- | --- | --- | --- |");
+for (const row of rows) console.log(`| ${row.join(" | ")} |`);
+if (rows.some((row) => row[1] !== "ok")) process.exitCode = 1;
