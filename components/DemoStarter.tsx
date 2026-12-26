@@ -3,14 +3,25 @@ import { useEffect, useState } from "react";
 
 const RETRY_MS = 3000;
 const SLOW_AFTER_MS = 90_000;
+const WAKE_AGAIN_MS = 20_000;
 
-export default function DemoStarter({ id, liveUrl }: { id: string; liveUrl: string }) {
+type Props = { id: string; liveUrl: string; servers: string[] };
+
+export default function DemoStarter({ id, liveUrl, servers }: Props) {
   const [state, setState] = useState<"starting" | "ready" | "slow">("starting");
 
   useEffect(() => {
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
+    let wokenAt = 0;
     const startedAt = Date.now();
+
+    // Sleeping servers only start for a request that comes from the visitor's browser, not for the
+    // status check, which our own server sends. The answers are not readable here and not needed.
+    function wake() {
+      wokenAt = Date.now();
+      for (const server of servers) fetch(server, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+    }
 
     async function check() {
       let ready = false;
@@ -26,16 +37,18 @@ export default function DemoStarter({ id, liveUrl }: { id: string; liveUrl: stri
         window.location.replace(liveUrl);
         return;
       }
+      if (Date.now() - wokenAt > WAKE_AGAIN_MS) wake();
       if (Date.now() - startedAt > SLOW_AFTER_MS) setState("slow");
       timer = setTimeout(check, RETRY_MS);
     }
 
+    wake();
     check();
     return () => {
       stopped = true;
       clearTimeout(timer);
     };
-  }, [id, liveUrl]);
+  }, [id, liveUrl, servers]);
 
   return (
     <>

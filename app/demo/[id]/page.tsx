@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DemoStarter from "@/components/DemoStarter";
-import { sleepingDemos } from "@/lib/demo";
+import { demoServers, sleepingDemos } from "@/lib/demo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -34,7 +34,7 @@ export default async function DemoPage({ params }: Props) {
         )}
         <div className="p-6">
           <h1 className="text-xl font-bold text-white mb-4">{project.title}</h1>
-          <DemoStarter id={project.id} liveUrl={project.liveUrl} />
+          <DemoStarter id={project.id} liveUrl={project.liveUrl} servers={demoServers(project)} />
           <div className="flex gap-5 mt-6 pt-4 border-t border-gray-800 text-sm">
             {project.githubUrl && (
               <a href={project.githubUrl} className="text-gray-400 hover:text-teal-400 transition-colors">Read the code</a>
