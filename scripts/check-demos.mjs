@@ -33,10 +33,12 @@ for (const { id, liveUrl } of demos) {
       await wakeButton.waitFor({ state: "hidden", timeout: WAIT_MS });
       await page.waitForTimeout(20_000);
     }
-    const text = (await page.innerText("body")).trim();
+    // Some hosts show the app inside a frame, so read every frame.
+    const parts = await Promise.all(page.frames().map((frame) => frame.innerText("body").catch(() => "")));
+    const text = parts.join(" ").replace(/\s+/g, " ").trim();
     if (!problem && text.length < 20) problem = "page is empty";
     if (!problem && BROKEN.test(text)) problem = `page says "${text.match(BROKEN)[0]}"`;
-    rows.push([id, problem || "ok", `${opened} s`, (await page.title()).replaceAll("|", "-")]);
+    rows.push([id, problem || "ok", `${opened} s`, `${await page.title()}: ${text.slice(0, 120)}`.replaceAll("|", "-")]);
   } catch (error) {
     problem = error.message.split("\n")[0];
     rows.push([id, problem, `${Math.round((Date.now() - start) / 1000)} s`, ""]);
@@ -46,6 +48,6 @@ for (const { id, liveUrl } of demos) {
 }
 await browser.close();
 
-console.log("| Demo | Result | Opened after | Page title |\n| --- | --- | --- | --- |");
+console.log("| Demo | Result | Opened after | Title and first words |\n| --- | --- | --- | --- |");
 for (const row of rows) console.log(`| ${row.join(" | ")} |`);
 if (rows.some((row) => row[1] !== "ok")) process.exitCode = 1;
