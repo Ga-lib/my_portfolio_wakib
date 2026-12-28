@@ -25,7 +25,14 @@ for (const { id, liveUrl } of demos) {
     if (!first?.ok()) problem = `answered ${first?.status()}`;
     await page.waitForURL((url) => url.hostname === host, { timeout: WAIT_MS, waitUntil: "load" });
     const opened = Math.round((Date.now() - start) / 1000);
+    // Streamlit puts unused apps to sleep behind a button that any visitor can press.
+    const wakeButton = page.getByRole("button", { name: /get this app back up/i });
     await page.waitForTimeout(5000);
+    if (await wakeButton.isVisible()) {
+      await wakeButton.click();
+      await wakeButton.waitFor({ state: "hidden", timeout: WAIT_MS });
+      await page.waitForTimeout(20_000);
+    }
     const text = (await page.innerText("body")).trim();
     if (!problem && text.length < 20) problem = "page is empty";
     if (!problem && BROKEN.test(text)) problem = `page says "${text.match(BROKEN)[0]}"`;
