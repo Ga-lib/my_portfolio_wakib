@@ -8,6 +8,9 @@ const SITE = process.env.SITE ?? "https://my-portfolio-wakib.vercel.app";
 const WAIT_MS = 240_000;
 const BROKEN = /application error|internal server error|bad gateway|service unavailable|gone to sleep|page not found|this page could not be found/i;
 
+// The host sometimes asks an automated browser to prove it is a person. That is left alone and reported.
+const SECURITY_CHECK = /performing security verification|verify you are human/i;
+
 const only = process.argv.slice(2);
 const demos = projects.filter((p) => p.liveUrl && (!only.length || only.includes(p.id)));
 
@@ -38,7 +41,7 @@ for (const { id, liveUrl } of demos) {
     const text = parts.join(" ").replace(/\s+/g, " ").trim();
     if (!problem && text.length < 20) problem = "page is empty";
     if (!problem && BROKEN.test(text)) problem = `page says "${text.match(BROKEN)[0]}"`;
-    rows.push([id, problem || "ok", `${opened} s`, `${await page.title()}: ${text.slice(0, 120)}`.replaceAll("|", "-")]);
+    rows.push([id, problem || (SECURITY_CHECK.test(text) ? "not tested: security check" : "ok"), `${opened} s`, `${await page.title()}: ${text.slice(0, 120)}`.replaceAll("|", "-")]);
   } catch (error) {
     problem = error.message.split("\n")[0];
     rows.push([id, problem, `${Math.round((Date.now() - start) / 1000)} s`, ""]);
@@ -50,4 +53,4 @@ await browser.close();
 
 console.log("| Demo | Result | Opened after | Title and first words |\n| --- | --- | --- | --- |");
 for (const row of rows) console.log(`| ${row.join(" | ")} |`);
-if (rows.some((row) => row[1] !== "ok")) process.exitCode = 1;
+if (rows.some((row) => row[1] !== "ok" && !row[1].startsWith("not tested"))) process.exitCode = 1;
