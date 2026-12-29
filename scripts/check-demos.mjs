@@ -44,7 +44,10 @@ for (const { id, liveUrl } of demos) {
     rows.push([id, problem || (SECURITY_CHECK.test(text) ? "not tested: security check" : "ok"), `${opened} s`, `${await page.title()}: ${text.slice(0, 120)}`.replaceAll("|", "-")]);
   } catch (error) {
     problem = error.message.split("\n")[0];
-    rows.push([id, problem, `${Math.round((Date.now() - start) / 1000)} s`, ""]);
+    // The waiting page also offers a button that opens the demo directly. Report what that shows.
+    const direct = await page.goto(liveUrl, { timeout: 150_000 }).catch((e) => ({ status: () => e.message.split("\n")[0] }));
+    const words = (await page.innerText("body").catch(() => "")).replace(/\s+/g, " ").slice(0, 160);
+    rows.push([id, problem, `${Math.round((Date.now() - start) / 1000)} s`, `Opened directly: ${direct?.status()} ${words}`.replaceAll("|", "-")]);
   }
   await page.screenshot({ path: `demo-screenshots/${id}.png` }).catch(() => {});
   await page.close();
