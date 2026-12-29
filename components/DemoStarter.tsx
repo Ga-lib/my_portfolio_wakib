@@ -54,26 +54,26 @@ export default function DemoStarter({ id, liveUrl, servers }: Props) {
     <>
       <p role="status" className="text-gray-300 text-sm leading-relaxed min-h-12">
         {state === "starting" &&
-          "Starting the demo. It runs on a free server that sleeps when nobody is using it, so this can take a minute or two. It opens by itself."}
+          "Starting the demo. It runs on a free server that sleeps when nobody is using it, so this can take a minute or two. It opens by itself, or you can open it now and wait there."}
         {state === "ready" && "Ready. Opening the demo now."}
-        {state === "slow" && "This is taking longer than usual. The page keeps trying, or you can open the demo yourself."}
+        {state === "slow" && "This is taking longer than usual. Please open the demo yourself. The host may ask you to confirm that you are a person."}
       </p>
       <div className="h-1 mt-4 rounded-full bg-gray-800 overflow-hidden" aria-hidden="true">
         <div
           className={`h-full rounded-full bg-teal-500 ${state === "ready" ? "w-full" : "w-1/3 animate-pulse motion-reduce:animate-none"}`}
         />
       </div>
-      {state !== "starting" && (
-        <a
-          href={liveUrl}
-          className="block mt-5 py-3 text-center bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-xl transition-colors"
-        >
-          Open the demo
-        </a>
-      )}
-      <noscript>
-        <a href={liveUrl} className="block mt-5 text-teal-400 underline">Open the demo</a>
-      </noscript>
+      {/* Always shown: the host sometimes checks for bots before it starts a server, and only a real visit can pass that. */}
+      <a
+        href={liveUrl}
+        className={`block mt-5 py-3 text-center text-sm font-semibold rounded-xl border transition-colors ${
+          state === "starting"
+            ? "border-teal-600 text-teal-300 hover:bg-teal-950"
+            : "border-teal-600 bg-teal-600 hover:bg-teal-500 text-white"
+        }`}
+      >
+        Open the demo
+      </a>
     </>
   );
 }
