@@ -344,7 +344,7 @@ export const projects: Project[] = [
     title: "Quorum: LangGraph Agent Team That Survives Failures",
     description: "One agent plans, three research in parallel and one judges. Break one on purpose and watch the team recover.",
     longDescription:
-      "Visitors choose what goes wrong: a failed call, a model that is down, a lost agent, made-up work, a misread source, an unsure judge, a server crash, or two lost agents. The team retries, moves to a backup model, or keeps the other agents' work and says what is missing. The judge sends weak work back once with a reason. LangGraph saves a checkpoint in SQLite after each step, so a crashed run continues without repeating finished work. With fewer than two usable results, it stops instead of guessing. A timeline shows every call, failure and recovery.",
+      "Visitors choose what goes wrong: a failed call, a model that is down, a lost agent, made-up work, a misread source, an unsure judge, a server crash, or two lost agents. The team retries, moves to a backup model, or keeps the other agents' work and says what is missing. The judge sends weak work back once with a reason. LangGraph saves a checkpoint in SQLite after each step, so a crashed run continues without repeating finished work. With fewer than two usable results, it stops instead of guessing. On 20 simple questions, the team and a single agent both got 20 right, and the single agent was four times faster. The README explains when a team is not worth it. A timeline shows every call, failure and recovery.",
     category: "ML / AI",
     tags: ["LangGraph", "TypeScript", "Multi-Agent", "Cloudflare Workers", "Durable Objects", "Workers AI"],
     githubUrl: "https://github.com/Ga-lib/langgraph-agent-team",
@@ -478,7 +478,7 @@ export const projects: Project[] = [
     title: "mini-gpt: Bengali GPT from Scratch",
     description: "A small GPT written in PyTorch. It learned from five old Bengali books and writes Bengali in your browser.",
     longDescription:
-      "Tokenizer, attention and training loop are built from basic PyTorch parts, following Andrej Karpathy's 'Let's build GPT'. The small model has 832,607 parameters and reached a validation loss of 1.54, against 2.53 for a bigram baseline. The demo stores the weights as int8 and runs in plain JavaScript on the visitor's device, and a check compares it with PyTorch. It learned spelling and style, not facts. A larger model is still to be trained.",
+      "Tokenizer, attention and training loop are built from basic PyTorch parts, following Andrej Karpathy's 'Let's build GPT'. The full model has 10.8 million parameters and reached a validation loss of 1.43 after 39 minutes on a free Kaggle GPU, against 2.53 for a bigram baseline. The demo uses the small model, with 832,607 parameters and a loss of 1.54. It stores the weights as int8 and runs in plain JavaScript on the visitor's device, and a check compares it with PyTorch. It learned spelling and style, not facts.",
     category: "ML / AI",
     tags: ["PyTorch", "Transformers", "Bengali NLP", "JavaScript", "GitHub Pages"],
     githubUrl: "https://github.com/Ga-lib/mini-gpt",
@@ -486,14 +486,14 @@ export const projects: Project[] = [
     imageUrl: "/projects/mini-gpt.jpg",
     featured: false,
     year: 2026,
-    metrics: "Validation loss 1.54 vs 2.53 baseline",
+    metrics: "Validation loss 1.43 vs 2.53 baseline",
   },
   {
     id: "supportpilot",
     title: "SupportPilot: Customer Support Agent",
     description: "Answers support questions from company documents, checks orders and refunds step by step, and hands hard cases to a person.",
     longDescription:
-      "Retrieval combines BM25, TF-IDF and synonyms, and every answer cites its sources. Refunds wait until a person approves them. Rules choose the steps, such as order lookup, refund check or address change, so policy limits always hold: a shipped order cannot be redirected automatically. Security, billing and frustrated customers go to a human queue with a prepared brief, and replies return to the chat live over WebSocket. Every visitor works in a private copy of the sample data. A language model is optional and only words the final answer.",
+      "Retrieval combines BM25, TF-IDF and synonyms, and every answer cites its sources. Refunds wait until a reviewer approves them, and signed-in customers cannot approve their own. Rules choose the steps, such as order lookup, refund check or address change, so policy limits always hold: a shipped order cannot be redirected automatically. Security, billing and frustrated customers go to a human queue with a prepared brief, and replies return to the chat live over WebSocket. Every visitor works in a private copy of the sample data. A language model is optional and only words the final answer.",
     category: "ML / AI",
     tags: ["RAG", "React", "TypeScript", "Node.js", "WebSocket", "Firestore"],
     githubUrl: "https://github.com/Ga-lib/ai-customer-support-agent",
@@ -536,7 +536,7 @@ export const projects: Project[] = [
     title: "AI Data Analyst Agent Platform",
     description: "Upload a CSV or Excel file and six agents clean, explore, chart and explain it, with a PDF report and a chat to ask your data.",
     longDescription:
-      "A LangGraph pipeline runs data understanding, cleaning advice, exploratory statistics, anomaly detection, charts and business insights in order. The key rule: every number is computed with pandas, never by the model, which only explains results that were already calculated. 'Ask in SQL' runs one checked, read-only query on a temporary database, and 'Ask your data' lets the model write pandas code that first passes an AST validator and then runs in an isolated, time-limited process. React + TypeScript front-end, FastAPI back-end, Firestore storage, JWT auth with bcrypt, PDF reports and CI.",
+      "A LangGraph pipeline runs data understanding, cleaning advice, exploratory statistics, anomaly detection, charts and business insights in order. The key rule: every number is computed with pandas, never by the model, which only explains results that were already calculated. 'Ask in SQL' runs one checked, read-only query on a temporary database (10 of 10 test questions correct), and 'Ask your data' lets the model write pandas code that first passes an AST validator and then runs in an isolated, time-limited process. React + TypeScript front-end, FastAPI back-end, Firestore storage, JWT auth with bcrypt, PDF reports and CI.",
     category: "ML / AI",
     tags: ["LLM Agents", "LangGraph", "FastAPI", "pandas", "React", "TypeScript", "Firestore", "Docker"],
     githubUrl: "https://github.com/Ga-lib/ai-data-analyst-platform",
@@ -549,9 +549,9 @@ export const projects: Project[] = [
   {
     id: "kana-mind",
     title: "KanaMind: Learn Japanese by Picturing It",
-    description: "Web app for learning hiragana, katakana and JLPT N5–N3 kanji with picture stories, native audio, stroke order, a handwriting checker and spaced repetition.",
+    description: "Web app for learning hiragana, katakana and JLPT N5–N2 kanji with picture stories, native audio, stroke order, a handwriting checker and spaced repetition.",
     longDescription:
-      "Covers all kana and 612 JLPT N5–N3 kanji, about 3,500 vocabulary words and N5–N3 grammar points, with JLPT-style practice tests. A handwriting checker grades each stroke's shape, position, direction and order as the pen lifts, and Leitner-box spaced repetition brings characters back before they are forgotten. Offline-first progress synced to Firestore through merge transactions, Firebase Auth, strict Content-Security-Policy headers, and account deletion. React 18 + TypeScript, deployed free on Vercel.",
+      "Covers all kana and 1,029 JLPT N5–N2 kanji, about 5,400 vocabulary words and N5–N2 grammar points, with JLPT-style practice and mock tests and listening practice. A handwriting checker grades each stroke's shape, position, direction and order as the pen lifts, and Leitner-box spaced repetition brings characters back before they are forgotten. Offline-first progress synced to Firestore through merge transactions, Firebase Auth, strict Content-Security-Policy headers, and account deletion. React 18 + TypeScript, deployed free on Vercel.",
     category: "Web",
     tags: ["React", "TypeScript", "Vite", "Firebase", "Web Speech API", "PWA-style offline"],
     githubUrl: "https://github.com/Ga-lib/kana-mind",
@@ -559,7 +559,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/kana-mind.jpg",
     featured: true,
     year: 2026,
-    metrics: "612 kanji · 3,500 words · Stroke checker",
+    metrics: "1,029 kanji · 5,400 words · Stroke checker",
   },
   {
     id: "the-unremembered",
