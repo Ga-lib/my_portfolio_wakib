@@ -122,7 +122,7 @@ export const projects: Project[] = [
     title: "Labour Law RAG with Hybrid Search",
     description: "Cited answers from the 144-page Bangladesh Labour Act: hybrid BM25 + dense retrieval, reranking, and citations checked in code.",
     longDescription:
-      "Structure-aware parser and chunker for the Act (355 sections, 21 chapters, 5 schedules), hybrid retrieval with BM25 written from scratch plus bge-small embeddings in Qdrant, fused with Reciprocal Rank Fusion and reranked by a cross-encoder. Answers from Groq cite the exact section and page; invented citations are removed in code, and out-of-scope questions get an exact refusal. Evaluated on 50 labelled questions: 0.955 answer correctness, 0.977 faithfulness, and no answerable question refused. Chunking by legal structure raised retrieval MRR from 0.76 to 0.92. An MCP server lets other AI tools search the Act.",
+      "Structure-aware parser and chunker for the Act (355 sections, 21 chapters, 5 schedules), hybrid retrieval with BM25 written from scratch plus bge-small embeddings in Qdrant, fused with Reciprocal Rank Fusion and reranked by a cross-encoder. Answers from Groq cite the exact section and page; invented citations are removed in code, and out-of-scope questions get an exact refusal. Evaluated on 50 labelled questions: 0.977 answer correctness, 1.000 faithfulness, and no answerable question refused. Chunking by legal structure raised retrieval MRR from 0.76 to 0.92. An MCP server lets other AI tools search the Act.",
     category: "ML / AI",
     tags: ["RAG", "Hybrid Search", "Qdrant", "Python", "FastAPI", "LLM Evaluation"],
     githubUrl: "https://github.com/Ga-lib/bd-labour-law-rag",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     imageUrl: "/projects/bd-labour-law-rag.jpg",
     featured: true,
     year: 2026,
-    metrics: "0.955 Correctness · 0.977 Faithfulness",
+    metrics: "0.977 Correctness · 1.000 Faithfulness",
   },
   {
     id: "invoice-check",
@@ -478,7 +478,7 @@ export const projects: Project[] = [
     title: "mini-gpt: Bengali GPT from Scratch",
     description: "A small GPT written in PyTorch. It learned from five old Bengali books and writes Bengali in your browser.",
     longDescription:
-      "Tokenizer, attention and training loop are built from basic PyTorch parts, following Andrej Karpathy's 'Let's build GPT'. The full model has 10.8 million parameters and reached a validation loss of 1.43 after 39 minutes on a free Kaggle GPU, against 2.53 for a bigram baseline. The demo uses the small model, with 832,607 parameters and a loss of 1.54. It stores the weights as int8 and runs in plain JavaScript on the visitor's device, and a check compares it with PyTorch. It learned spelling and style, not facts.",
+      "Tokenizer, attention and training loop are built from basic PyTorch parts, following Andrej Karpathy's 'Let's build GPT'. The full model has 10.8 million parameters and reached a validation loss of 1.43 after 39 minutes on a free Kaggle GPU, against 2.53 for a bigram baseline. The demo runs the full model after an 11 MB download. It stores the weights as int8 and runs in plain JavaScript on the visitor's device, and a check compares it with PyTorch. It learned spelling and style, not facts.",
     category: "ML / AI",
     tags: ["PyTorch", "Transformers", "Bengali NLP", "JavaScript", "GitHub Pages"],
     githubUrl: "https://github.com/Ga-lib/mini-gpt",
