@@ -2,14 +2,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Mail, Sparkles } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
-import { personal } from "@/data/portfolio";
-
-const stats = [
-  { value: "10+",    label: "ML Systems Built" },
-  { value: "99.28%", label: "Best Model Accuracy" },
-  { value: "30+",    label: "Public Projects" },
-  { value: "89.41%", label: "Thesis F1-Score" },
-];
+import { personal, stats } from "@/data/portfolio";
 
 export default function Hero() {
   return (

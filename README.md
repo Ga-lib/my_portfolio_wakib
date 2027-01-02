@@ -25,6 +25,19 @@ public/       CV, photo, project images
 
 Some demos run on free servers that sleep. Their links open `/demo/<id>`, which waits until the server answers and then opens the demo, so visitors never land on an error page.
 
+## Chat assistant
+
+A button in the corner answers questions about this portfolio. It searches the content of `data/portfolio.ts` and sends only the matching parts to a free AI model, so editing that file and redeploying updates the answers. Text inside the CV PDF is not read.
+
+Set these on the host, then redeploy. The button stays hidden until a key is set.
+
+| Variable | Needed | Where to get it |
+|---|---|---|
+| `GEMINI_API_KEY` | yes | https://aistudio.google.com/apikey |
+| `GROQ_API_KEY` | optional backup | https://console.groq.com/keys |
+
+`npm test` checks the search and the request limits.
+
 ## Run locally
 
 ```bash

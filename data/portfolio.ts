@@ -1134,3 +1134,22 @@ export const personal = {
   resumeUrl: "/WakibJahanGalib_CV.pdf",
   availability: "Open to full-time & freelance roles",
 };
+
+// ─────────────────────────────────────────────────────────────
+//  ABOUT + HERO TEXT (the site and the chat assistant both read this)
+// ─────────────────────────────────────────────────────────────
+export const about = {
+  story: 'I build production-oriented ML systems — from fine-tuning large language models to training custom Transformers from scratch — and ship them alongside robust full-stack web and mobile applications. Whether it is a healthcare AI diagnostic tool, a cybersecurity classifier, or a full-stack web platform, I care about clean architecture, measurable outcomes, and real-world impact.',
+  highlights: {
+    education: "B.Sc. CSE — North South University (2026)",
+    experience: "Freelance ML Engineer & Developer, 2023–Present",
+    thesis: "Bengali NLP · XLM-RoBERTa Fine-Tuning",
+  },
+};
+
+export const stats = [
+  { value: "10+",    label: "ML Systems Built" },
+  { value: "99.28%", label: "Best Model Accuracy" },
+  { value: "30+",    label: "Public Projects" },
+  { value: "89.41%", label: "Thesis F1-Score" },
+];

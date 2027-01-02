@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
 import { MapPin, GraduationCap, Briefcase, Award } from "lucide-react";
-import { personal } from "@/data/portfolio";
+import { about, personal } from "@/data/portfolio";
 
 const highlights = [
-  { icon: GraduationCap, label: "Education",     value: "B.Sc. CSE — North South University (2026)" },
+  { icon: GraduationCap, label: "Education",     value: about.highlights.education },
   { icon: MapPin,         label: "Location",      value: personal.location },
-  { icon: Briefcase,      label: "Experience",    value: "Freelance ML Engineer & Developer, 2023–Present" },
-  { icon: Award,          label: "Thesis",        value: "Bengali NLP · XLM-RoBERTa Fine-Tuning" },
+  { icon: Briefcase,      label: "Experience",    value: about.highlights.experience },
+  { icon: Award,          label: "Thesis",        value: about.highlights.thesis },
 ];
 
 export default function About() {
@@ -76,7 +76,7 @@ export default function About() {
               {personal.bio}
             </p>
             <p className="text-gray-400 leading-relaxed mb-10">
-              I build production-oriented ML systems — from fine-tuning large language models to training custom Transformers from scratch — and ship them alongside robust full-stack web and mobile applications. Whether it is a healthcare AI diagnostic tool, a cybersecurity classifier, or a full-stack web platform, I care about clean architecture, measurable outcomes, and real-world impact.
+              {about.story}
             </p>
 
             {/* Highlights grid */}
